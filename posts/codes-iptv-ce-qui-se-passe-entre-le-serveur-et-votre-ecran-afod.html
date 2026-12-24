@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codes IPTV : ce qui se passe entre le serveur et votre écran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Codes IPTV : ce qui se passe entre le serveur et votre écran</h1>
+    <p>Vous tapez une adresse de serveur, un nom d'utilisateur et un mot de passe, puis la liste des chaînes apparaît après quelques secondes. Ce geste paraît simple. Pourtant, entre la validation de vos codes IPTV et l'affichage de la première image, plusieurs échanges ont lieu entre votre appareil et le serveur. Savoir ce qui se passe pendant ces secondes aide à comprendre pourquoi un abonnement fonctionne sur un écran et pas sur un autre, pourquoi un code « expire » ou pourquoi l'application affiche parfois une erreur d'authentification sans raison visible.</p>
+
+<h2>Les trois briques d'un code IPTV</h2>
+<p>La plupart des services IPTV fournissent leurs accès sous l'une de ces deux formes : un lien de playlist M3U ou un trio d'identifiants au format dit « Xtream Codes ». Dans les deux cas, on retrouve les mêmes informations de base.</p>
+<ul>
+<li><strong>L'URL du serveur</strong> (ou « portail ») : c'est l'adresse de la machine qui gère votre compte et distribue les flux. Elle comprend souvent un numéro de port, par exemple <em>:8080</em>.</li>
+<li><strong>Le nom d'utilisateur</strong> : il identifie votre abonnement dans la base de données du fournisseur.</li>
+<li><strong>Le mot de passe</strong> : il prouve que c'est bien vous qui utilisez ce compte.</li>
+</ul>
+<p>Un lien M3U regroupe simplement ces trois éléments dans une seule adresse web. L'application n'a qu'à la charger pour récupérer la liste complète. Le format Xtream, lui, sépare les champs et permet à l'application d'interroger le serveur de manière plus fine : catégories, guide des programmes, vidéo à la demande, informations sur le compte.</p>
+<p>Il existe aussi un troisième système, surtout utilisé sur les boîtiers de type MAG : l'authentification par <strong>adresse MAC</strong>. Ici, pas de mot de passe à saisir, c'est l'identifiant matériel de l'appareil qui fait office de clé.</p>
+
+<h2>Ce qui se passe quand vous validez vos identifiants</h2>
+<p>Au moment où vous appuyez sur « Connexion », votre application lance une série d'étapes, généralement invisibles pour l'utilisateur.</p>
+<ol>
+<li><strong>La requête d'authentification.</strong> L'application envoie vos identifiants au serveur. Celui-ci vérifie qu'ils existent, que l'abonnement est actif et que la date d'expiration n'est pas dépassée.</li>
+<li><strong>La réponse du compte.</strong> Si tout est correct, le serveur renvoie des informations sur votre abonnement : statut, date de fin, nombre de connexions simultanées autorisées, et parfois le fuseau horaire utilisé pour le guide des programmes.</li>
+<li><strong>Le chargement des catalogues.</strong> L'application demande ensuite la liste des catégories, des chaînes en direct, des films et des séries. Sur un gros catalogue, c'est cette étape qui prend le plus de temps.</li>
+<li><strong>La récupération de l'EPG.</strong> Le guide électronique des programmes est souvent un fichier séparé, au format XMLTV, téléchargé puis associé aux chaînes grâce à des identifiants communs.</li>
+<li><strong>L'ouverture d'un flux.</strong> Quand vous choisissez une chaîne, l'application construit une adresse de flux unique, qui contient de nouveau vos identifiants, et le lecteur commence la lecture, le plus souvent en HLS ou en MPEG-TS.</li>
+</ol>
+<p>Ce point est important : vos identifiants ne servent pas qu'une seule fois. Ils accompagnent chaque demande de flux. C'est ce qui permet au serveur de compter en permanence le nombre d'écrans actifs sur votre compte.</p>
+
+<h3>Pourquoi la limite de connexions est si stricte</h3>
+<p>Un abonnement prévu pour un seul écran signifie qu'un seul flux peut être ouvert à la fois avec ces codes. Si vous lancez une chaîne sur la télévision du salon pendant qu'une autre tourne sur votre téléphone, le serveur voit deux connexions et refuse la seconde, ou coupe la première. Certains lecteurs gardent aussi une connexion ouverte quelques instants après la fermeture, ce qui explique les messages de type « nombre maximal de connexions atteint » alors que vous pensiez avoir tout éteint. Patienter une minute ou fermer complètement l'application suffit souvent à régler le problème.</p>
+
+<h2>Expiration, blocage, erreurs : décoder les refus du serveur</h2>
+<p>Quand quelque chose ne va pas, le serveur répond par un refus, et la façon dont l'application l'affiche varie beaucoup. Voici les causes les plus fréquentes :</p>
+<ul>
+<li><strong>Abonnement expiré</strong> : la date de fin est dépassée. Le compte existe toujours, mais il n'a plus accès aux flux.</li>
+<li><strong>Erreur de saisie</strong> : une majuscule oubliée, un espace en trop copié avec le mot de passe, un « http » manquant devant l'URL. Les identifiants sont presque toujours sensibles à la casse.</li>
+<li><strong>Changement d'URL</strong> : certains fournisseurs modifient l'adresse de leur serveur. Les anciens codes restent valides, mais pointent vers une adresse qui ne répond plus.</li>
+<li><strong>Adresse MAC non enregistrée</strong> : sur les portails MAC, un nouvel appareil doit être déclaré auprès du fournisseur avant de pouvoir se connecter.</li>
+<li><strong>Blocage réseau</strong> : le serveur fonctionne, mais votre connexion n'arrive pas jusqu'à lui, par exemple à cause d'un pare-feu ou d'un filtrage.</li>
+</ul>
+<p>Pour faire la différence, un test simple consiste à essayer les mêmes codes sur une autre application ou un autre réseau, par exemple la connexion 4G/5G de votre téléphone. Si ça fonctionne ailleurs, ce ne sont pas les codes qui posent problème.</p>
+
+<h2>Protéger ses codes et choisir un service sérieux</h2>
+<p>Vos identifiants IPTV sont en fait une clé d'accès à un service payant. Les partager, c'est prendre le risque de voir votre compte saturé par des connexions inconnues, voire suspendu par le fournisseur. Quelques réflexes simples limitent les ennuis :</p>
+<ul>
+<li>conservez vos codes dans un gestionnaire de mots de passe plutôt que dans une capture d'écran ;</li>
+<li>n'installez que des applications de lecture reconnues, téléchargées depuis les boutiques officielles ;</li>
+<li>méfiez-vous des sites qui proposent des « codes gratuits » : ils servent souvent à diffuser des logiciels malveillants ou à récupérer vos données.</li>
+</ul>
+<p>Le choix du fournisseur compte tout autant. Un service sérieux doit diffuser des contenus dont il détient les droits, fournir des informations claires sur la durée de l'abonnement et le nombre d'écrans inclus, et proposer une assistance capable de vous aider à configurer vos codes. Pour vous faire une idée de ce qu'une offre bien présentée doit contenir, vous pouvez consulter un site comme <a href="https://euroiptvfr.site">Euro IPTV FR</a>, puis comparer avec les autres propositions selon vos besoins : nombre de connexions, compatibilité avec vos appareils, qualité du guide des programmes. Vérifiez toujours, avant de payer, que le service est légal dans votre pays.</p>
+
+<h2>En résumé</h2>
+<p>Un code IPTV n'est pas un simple mot de passe saisi une fois pour toutes : c'est un laissez-passer présenté au serveur à chaque chaîne ouverte. Il permet au fournisseur de vérifier votre abonnement, de livrer le bon catalogue et de faire respecter le nombre d'écrans prévu. Si vous comprenez ce mécanisme, la plupart des messages d'erreur deviennent plus faciles à interpréter, et le dépannage aussi. Une saisie soignée, des codes gardés pour vous et un fournisseur transparent : c'est l'essentiel pour profiter de votre service sans mauvaise surprise.</p>
+  </article>
+  <footer>Published 2026-12-24</footer>
+</body>
+</html>
