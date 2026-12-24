@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur IPTV sur PC ou Mac qui saccade : les réglages qui changent tout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Lecteur IPTV sur PC ou Mac qui saccade : les réglages qui changent tout</h1>
+    <p>Vous avez installé un lecteur IPTV sur votre ordinateur, vos identifiants fonctionnent, et pourtant la soirée tourne court : l'image se fige, le son part en avance ou un écran noir apparaît au changement de chaîne. Avant d'accuser votre fournisseur ou de changer de logiciel, sachez qu'une grande partie de ces problèmes vient de réglages laissés par défaut. Ce guide vous aide à trouver ceux qui comptent vraiment, sur Windows comme sur macOS.</p>
+
+<h2>Trouver d'où vient le problème avant de toucher aux réglages</h2>
+<p>Un réglage modifié au hasard peut cacher un problème sans le régler. Commencez donc par identifier le type de souci, car chaque symptôme a ses causes probables :</p>
+<ul>
+<li><strong>Coupures régulières avec un rond de chargement</strong> : le flux arrive trop lentement. On regarde du côté du réseau ou de la mémoire tampon.</li>
+<li><strong>Image saccadée sans chargement, avec un ventilateur qui s'emballe</strong> : l'ordinateur peine à décoder la vidéo. On regarde du côté du décodage matériel.</li>
+<li><strong>Son décalé par rapport à l'image</strong> : souvent un souci de synchronisation ou de sortie audio, parfois lié à un casque Bluetooth.</li>
+<li><strong>Écran noir avec le son qui fonctionne</strong> : en général un problème de sortie vidéo ou de codec non pris en charge.</li>
+</ul>
+<p>Un test simple permet de trancher : lancez la même chaîne sur un autre appareil branché au même réseau. Si elle tourne bien ailleurs, le problème vient de votre ordinateur ou du lecteur. Si elle saccade partout, il vient plutôt du réseau ou du flux.</p>
+
+<h2>La mémoire tampon : le réglage le plus sous-estimé</h2>
+<p>La mémoire tampon, ou <em>cache réseau</em>, est la réserve de vidéo que le lecteur charge à l'avance. Plus elle est grande, mieux le lecteur supporte les petites baisses de débit. En contrepartie, le changement de chaîne prend un peu plus de temps.</p>
+<h3>Dans VLC</h3>
+<p>Ouvrez les préférences, affichez tous les paramètres (option « Tout » en bas de la fenêtre), puis allez dans la section <strong>Entrée / Codecs</strong>. Le champ <em>Mise en cache réseau</em> s'exprime en millisecondes. Augmentez-le petit à petit et testez après chaque changement : il vaut mieux trouver la valeur qui suffit plutôt que de mettre un chiffre très élevé tout de suite, ce qui rendrait le zapping pénible.</p>
+<h3>Dans les autres lecteurs</h3>
+<p>Kodi, avec son extension IPTV Simple Client, ainsi que la plupart des applications dédiées proposent un réglage équivalent, appelé « buffer », « tampon » ou « cache ». Le principe reste le même : on augmente pour la stabilité, on réduit pour un zapping plus rapide. Sur Kodi, certains réglages avancés passent par un fichier de configuration. Pensez à faire une copie de sauvegarde avant de le modifier.</p>
+
+<h2>Décodage matériel : soulager le processeur</h2>
+<p>Les flux en haute définition, et surtout ceux encodés en HEVC (H.265), demandent beaucoup de calcul. Si le processeur fait tout le travail seul, il peut saturer, surtout sur un portable ancien ou en mode économie d'énergie. Le <strong>décodage matériel</strong> confie ce travail à la puce graphique, qui est faite pour ça.</p>
+<ol>
+<li><strong>Sur Windows</strong> : dans VLC, la section <em>Entrée / Codecs</em> propose le décodage accéléré matériellement. Choisissez l'option automatique ou Direct3D11. Mettez aussi à jour le pilote graphique depuis le site du fabricant (Intel, AMD ou NVIDIA) plutôt que d'attendre Windows Update.</li>
+<li><strong>Sur Mac</strong> : VideoToolbox gère l'accélération. Elle est souvent activée par défaut dans VLC et IINA, mais vérifiez-le si l'image saccade. Les Mac à puce Apple Silicon décodent le HEVC très efficacement en matériel.</li>
+<li><strong>Le cas inverse</strong> : si vous voyez des artefacts, des blocs verts ou un écran noir après avoir activé le décodage matériel, désactivez-le. Certains pilotes gèrent mal certains flux, et le décodage logiciel reste une solution de secours fiable.</li>
+</ol>
+<p>Sur un portable, branchez le chargeur et passez en mode performances pendant vos tests. Le mode économie d'énergie peut ralentir le processeur et la puce graphique au point de faire saccader un flux qui passerait sans problème autrement.</p>
+
+<h2>Réseau et système : les causes qu'on oublie</h2>
+<p>Même bien réglé, un lecteur ne peut pas compenser une connexion instable. Quelques vérifications rapides règlent pourtant beaucoup de cas.</p>
+<ul>
+<li><strong>Passer au câble Ethernet</strong> dès que c'est possible. Le Wi-Fi est sensible aux murs, aux appareils voisins et à la distance avec la box. Si le câble n'est pas possible, connectez-vous à la bande 5 GHz plutôt qu'à la bande 2,4 GHz quand vous êtes proche de la box.</li>
+<li><strong>Mettre en pause les téléchargements</strong> : synchronisation cloud, mises à jour du système ou clients torrent peuvent prendre une bonne partie de la bande passante sans que vous le remarquiez.</li>
+<li><strong>Vérifier le format du flux</strong> : dans les paramètres de votre fournisseur, le choix entre MPEG-TS et HLS (m3u8) peut changer la stabilité selon le lecteur. Essayez les deux.</li>
+<li><strong>Fermer les onglets gourmands</strong> du navigateur, surtout s'ils lisent d'autres vidéos en même temps.</li>
+</ul>
+<p>La qualité de la source compte aussi beaucoup. Un serveur saturé aux heures de pointe donnera des coupures, quel que soit votre réglage. Si vous cherchez des conseils pour choisir et évaluer un service, les guides proposés par <a href="https://iptvvipfr.site/blog">ce fournisseur IPTV</a> donnent des repères utiles sur la stabilité des flux et la configuration des différents appareils.</p>
+
+<h2>Son décalé et écran noir : les derniers ajustements</h2>
+<p>Pour un décalage audio, la plupart des lecteurs permettent de corriger la synchronisation pendant la lecture. Dans VLC, les touches <strong>J</strong> et <strong>K</strong> avancent ou retardent le son par petits pas. Avec un casque Bluetooth, un léger décalage est normal à cause de la latence de la transmission sans fil. Un casque filaire ou un codec Bluetooth à faible latence règle souvent le problème.</p>
+<p>Pour un écran noir persistant, changez le module de sortie vidéo dans les préférences, par exemple en passant de l'option automatique à OpenGL ou Direct3D sous Windows. Désactivez aussi temporairement les filtres vidéo ou les modes HDR, qui posent parfois problème sur certains écrans.</p>
+
+<h2>En résumé : une méthode plutôt qu'une recette miracle</h2>
+<p>Il n'existe pas de réglage parfait qui marche pour tout le monde. Il y a surtout une méthode : identifier le symptôme, changer <em>un seul</em> paramètre à la fois, puis tester sur la même chaîne. Mémoire tampon, décodage matériel et connexion filaire règlent la grande majorité des cas. Le reste se joue sur la qualité de la source et sur quelques détails propres à votre machine. Avec un peu de patience, votre ordinateur peut devenir un écran IPTV aussi fiable qu'un boîtier dédié.</p>
+  </article>
+  <footer>Published 2026-12-24</footer>
+</body>
+</html>
