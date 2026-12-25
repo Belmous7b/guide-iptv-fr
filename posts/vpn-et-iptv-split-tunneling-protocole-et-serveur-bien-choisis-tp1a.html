@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPN et IPTV : split tunneling, protocole et serveur bien choisis</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>VPN et IPTV : split tunneling, protocole et serveur bien choisis</h1>
+    <p>Activer un VPN avant de lancer sa liste de chaînes est devenu un réflexe pour beaucoup d'utilisateurs IPTV. Pourtant, un VPN mal configuré peut ajouter de la latence, réduire le débit et provoquer des coupures, alors qu'il devait justement améliorer les choses. La vraie question n'est donc pas seulement <em>faut-il un VPN ?</em> mais surtout <em>comment le régler pour qu'il serve à quelque chose</em>. Ce guide porte sur la configuration à la maison : le protocole, le serveur, le split tunneling et l'endroit où installer le VPN.</p>
+
+<h2>Les situations où un VPN a vraiment du sens</h2>
+<p>Un VPN chiffre le trafic entre votre appareil et un serveur intermédiaire. Votre fournisseur d'accès voit qu'une connexion chiffrée existe, mais pas ce qu'elle contient. Les raisons de l'utiliser sont assez précises :</p>
+<ul>
+<li><strong>Confidentialité</strong> : vous ne voulez pas que votre opérateur ou votre réseau local sache quels services vous consultez.</li>
+<li><strong>Routage instable</strong> : il arrive que le chemin entre votre FAI et un serveur de streaming soit saturé à certaines heures. Passer par un VPN fait emprunter une autre route, parfois plus fluide.</li>
+<li><strong>Réseau partagé</strong> : colocation, résidence étudiante ou Wi-Fi d'immeuble, où vous ne maîtrisez pas qui est connecté.</li>
+</ul>
+<p>À l'inverse, si votre flux est déjà stable et que la confidentialité n'est pas une priorité, le VPN n'apporte souvent rien de plus qu'une petite perte de débit. Rappelons aussi qu'un VPN ne rend pas légal un contenu qui ne l'est pas : il protège la connexion, il ne change pas le statut des droits de diffusion.</p>
+
+<h2>Choisir le bon protocole : le réglage le plus négligé</h2>
+<p>La plupart des applications VPN proposent plusieurs protocoles, souvent laissés sur « automatique ». Pour un flux vidéo continu, ce choix pèse lourd.</p>
+<h3>WireGuard : le premier à essayer</h3>
+<p>WireGuard est un protocole récent, léger, au code compact. Il consomme peu de ressources processeur, ce qui compte sur les petits appareils comme les clés de streaming ou les boîtiers d'entrée de gamme. Il se reconnecte aussi rapidement lorsque le réseau change. Pour l'IPTV, c'est généralement le meilleur point de départ. Certains fournisseurs le proposent sous un nom maison, basé sur la même technologie.</p>
+<h3>OpenVPN : UDP plutôt que TCP</h3>
+<p>OpenVPN reste très répandu et fiable. S'il est votre seule option, privilégiez le mode <strong>UDP</strong>. Le mode TCP ajoute ses propres mécanismes de retransmission par-dessus ceux du flux, ce qui peut créer des ralentissements en cascade quand le réseau perd quelques paquets. TCP n'est utile que si UDP est bloqué sur votre réseau.</p>
+<h3>IKEv2 : utile sur mobile</h3>
+<p>IKEv2 gère bien les changements de réseau, par exemple le passage du Wi-Fi à la 4G sur smartphone. À la maison, sur une télévision fixe, il a moins d'intérêt que WireGuard.</p>
+
+<h2>Le split tunneling : ne faire passer que ce qui doit passer</h2>
+<p>Le <strong>split tunneling</strong> (ou tunnel fractionné) permet de choisir quelles applications utilisent le VPN et lesquelles se connectent directement. C'est une fonction précieuse dans un foyer où plusieurs usages cohabitent.</p>
+<p>Concrètement, vous pouvez :</p>
+<ol>
+<li>Faire passer uniquement votre lecteur IPTV par le VPN, et laisser les mises à jour système, les jeux en ligne ou les visioconférences en accès direct.</li>
+<li>Inverser la logique : tout passe par le VPN sauf certaines applications qui refusent les connexions VPN, comme certains services bancaires ou plateformes officielles.</li>
+</ol>
+<p>Cette approche évite de surcharger le tunnel et limite les effets de bord. Attention toutefois : le split tunneling est disponible sur Android et Android TV dans la plupart des applications, mais il est plus rare ou absent sur certains systèmes. Vérifiez que l'option existe sur votre appareil avant de vous abonner à un service VPN.</p>
+
+<h2>Où installer le VPN : appareil, routeur ou les deux ?</h2>
+<p>L'emplacement du VPN change beaucoup l'expérience.</p>
+<h3>Sur l'appareil de lecture</h3>
+<p>C'est la solution la plus simple : une application sur le boîtier ou la clé de streaming. Vous gardez le contrôle, vous pouvez changer de serveur en quelques secondes et utiliser le split tunneling. L'inconvénient : le chiffrement sollicite le processeur de l'appareil, et sur un modèle ancien cela peut suffire à provoquer des saccades en haute définition.</p>
+<h3>Sur le routeur</h3>
+<p>Installé sur le routeur, le VPN protège tous les appareils du foyer, y compris les téléviseurs connectés qui n'acceptent aucune application VPN. En revanche, le chiffrement repose alors sur le processeur du routeur. Une box opérateur standard ou un routeur modeste peut plafonner nettement le débit. Si vous choisissez cette voie, préférez un routeur compatible WireGuard et suffisamment puissant, et pensez à créer des règles pour exclure les appareils qui n'ont pas besoin du tunnel.</p>
+<h3>Le compromis raisonnable</h3>
+<p>Pour la plupart des foyers, l'application sur l'appareil principal reste le meilleur équilibre. Le routeur devient intéressant si vous avez plusieurs écrans à protéger et un matériel adapté.</p>
+
+<h2>Bien choisir le serveur et tester méthodiquement</h2>
+<p>Le serveur le plus proche géographiquement n'est pas toujours le plus rapide, mais c'est un bon point de départ. Un serveur lointain allonge le trajet des données et augmente la latence, ce qui se traduit par des démarrages de chaîne plus lents et des zappings laborieux. Évitez aussi les serveurs affichés comme très chargés dans l'application.</p>
+<p>Pour savoir si votre configuration est réellement bénéfique, procédez par comparaison :</p>
+<ul>
+<li>Regardez la même chaîne à la même heure, une fois sans VPN, une fois avec.</li>
+<li>Notez le temps de démarrage, la fréquence des mises en mémoire tampon et la qualité d'image.</li>
+<li>Changez un seul paramètre à la fois : le protocole, puis le serveur, puis l'emplacement.</li>
+<li>Activez le <em>kill switch</em> si vous tenez à la confidentialité : il coupe la connexion si le tunnel tombe, au lieu de basculer en accès direct sans prévenir.</li>
+</ul>
+<p>Si vous cherchez d'autres conseils pratiques pour stabiliser votre lecture et mieux comprendre votre installation, les guides publiés sur le blog d'<a href="https://iptvpremuim.libjs.dev/blog">IPTV Premium</a> complètent bien cette démarche de test pas à pas.</p>
+
+<h2>En résumé</h2>
+<p>Un VPN peut améliorer votre expérience IPTV, mais seulement s'il répond à un besoin réel et s'il est correctement réglé. Commencez par WireGuard, ou OpenVPN en UDP, choisissez un serveur proche et peu chargé, et utilisez le split tunneling pour ne faire passer par le tunnel que ce qui en a besoin. Installez-le de préférence sur l'appareil de lecture, sauf si votre routeur est assez puissant pour tout le foyer. Enfin, testez toujours avant et après : c'est la seule façon de savoir si le VPN vous aide vraiment ou s'il vous ralentit.</p>
+  </article>
+  <footer>Published 2026-12-25</footer>
+</body>
+</html>
