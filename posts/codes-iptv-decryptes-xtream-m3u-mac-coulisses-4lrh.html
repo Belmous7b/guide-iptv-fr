@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codes IPTV décryptés : Xtream, M3U, MAC et ce qui se passe en coulisses</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Codes IPTV décryptés : Xtream, M3U, MAC et ce qui se passe en coulisses</h1>
+    <p>Vous avez reçu un e-mail avec une adresse de serveur, un nom d'utilisateur, un mot de passe et parfois un long lien qui se termine par « m3u ». Vous les copiez dans une application, et quelques secondes plus tard des centaines de chaînes s'affichent. Mais que contiennent vraiment ces codes, et que se passe-t-il entre le moment où vous appuyez sur « Connexion » et celui où l'image apparaît ? Ce guide explique le fonctionnement des codes IPTV, format par format, pour vous aider à les utiliser correctement et à les protéger.</p>
+
+<h2>Un code IPTV, c'est d'abord une clé d'accès à un serveur</h2>
+<p>Contrairement à la télévision par satellite ou par TNT, l'IPTV ne passe pas par une antenne. Les flux vidéo circulent sur Internet, depuis un serveur jusqu'à votre appareil. Le serveur doit donc savoir <strong>qui vous êtes</strong> et <strong>à quoi vous avez droit</strong> : quelles chaînes, combien d'écrans simultanés, jusqu'à quelle date.</p>
+<p>Les « codes » servent précisément à cela. Ils jouent le rôle d'une carte d'abonné, sauf qu'au lieu d'être une carte physique glissée dans un décodeur, ce sont des informations textuelles que l'application transmet au serveur. Selon le format choisi par le fournisseur et l'application utilisée, ces informations prennent des formes différentes.</p>
+
+<h2>Les trois grands formats de codes et leurs différences</h2>
+
+<h3>Les identifiants Xtream Codes (API Xtream)</h3>
+<p>C'est le format le plus répandu aujourd'hui. Il se compose de trois éléments :</p>
+<ul>
+<li><strong>L'URL du serveur</strong>, souvent sous la forme <em>http://nomdedomaine:port</em> ;</li>
+<li><strong>Le nom d'utilisateur</strong> ;</li>
+<li><strong>Le mot de passe</strong>.</li>
+</ul>
+<p>Le nom « Xtream Codes » vient d'un ancien logiciel de gestion de serveurs, mais le terme désigne désormais une méthode de communication standardisée. L'application interroge le serveur, qui renvoie de façon structurée la liste des chaînes, les catégories, les films et séries à la demande, ainsi que le guide des programmes (EPG). Résultat : une interface bien rangée, des affiches pour les films et des informations sur l'abonnement, comme la date d'expiration.</p>
+
+<h3>Le lien M3U</h3>
+<p>Le M3U est un format de liste de lecture beaucoup plus ancien, à l'origine utilisé pour la musique. Un lien M3U pointe vers un fichier texte qui énumère chaque chaîne avec son nom, son logo, sa catégorie et l'adresse de son flux. Bien souvent, ce lien contient déjà votre nom d'utilisateur et votre mot de passe dans ses paramètres.</p>
+<p>Son avantage : il est compatible avec presque tous les lecteurs, y compris VLC. Son inconvénient : l'application doit télécharger et analyser toute la liste à chaque actualisation, ce qui peut être lent avec un catalogue volumineux. Le guide des programmes passe généralement par un lien séparé au format XMLTV.</p>
+
+<h3>L'authentification par adresse MAC (portail Stalker)</h3>
+<p>Certains boîtiers et applications, comme les box MAG ou des applications de type Smart STB, fonctionnent autrement. Ici, pas de mot de passe à saisir : c'est <strong>l'adresse MAC</strong> de l'appareil, un identifiant matériel unique, qui sert de clé. Vous communiquez cette adresse au fournisseur, qui l'enregistre sur son portail, puis vous saisissez simplement l'URL du portail dans votre appareil.</p>
+<p>Ce système lie l'abonnement à un appareil précis. Pratique pour éviter le partage, moins pratique si vous changez de box : il faudra demander la mise à jour de l'adresse enregistrée.</p>
+
+<h3>Et les codes d'activation ?</h3>
+<p>Certaines applications utilisent un code court à saisir une seule fois. En réalité, ce code sert de raccourci : une fois validé, l'application récupère automatiquement en arrière-plan les identifiants Xtream ou le lien M3U associés. Le principe de fond reste donc le même.</p>
+
+<h2>Ce qui se passe réellement quand vous lancez une chaîne</h2>
+<p>Derrière quelques secondes d'attente se déroule une séquence assez précise :</p>
+<ol>
+<li><strong>Authentification</strong> : l'application envoie vos codes au serveur, qui vérifie qu'ils existent, qu'ils ne sont pas expirés et que le nombre de connexions autorisées n'est pas dépassé.</li>
+<li><strong>Récupération du catalogue</strong> : le serveur renvoie la liste des contenus auxquels vous avez droit, que l'application met souvent en cache pour accélérer les ouvertures suivantes.</li>
+<li><strong>Demande du flux</strong> : quand vous choisissez une chaîne, l'application appelle une adresse propre à ce flux, en y incluant de nouveau vos identifiants.</li>
+<li><strong>Diffusion</strong> : le serveur envoie la vidéo, généralement en flux continu (format TS) ou découpée en petits segments (format HLS, reconnaissable à l'extension .m3u8). Le lecteur met quelques secondes en mémoire tampon avant d'afficher l'image.</li>
+</ol>
+<p>C'est pour cela qu'un compte ouvert simultanément sur trop d'appareils provoque des coupures ou des refus : le serveur compte les connexions actives à chaque demande de flux, pas seulement à l'ouverture de l'application.</p>
+
+<h2>Protéger ses codes et choisir une source fiable</h2>
+<p>Vos codes fonctionnent comme un mot de passe bancaire en miniature : quiconque les possède peut regarder à votre place et consommer vos connexions autorisées. Quelques réflexes simples limitent les risques :</p>
+<ul>
+<li>Ne publiez jamais une capture d'écran de vos identifiants ou de votre lien M3U sur un forum ou un réseau social ;</li>
+<li>Évitez les applications inconnues téléchargées hors des boutiques officielles, qui pourraient récupérer vos informations ;</li>
+<li>Si vous constatez des déconnexions inexpliquées, demandez à votre fournisseur de changer votre mot de passe ;</li>
+<li>Conservez l'e-mail d'origine contenant vos codes, plutôt que de les noter à la main avec un risque d'erreur de saisie.</li>
+</ul>
+<p>Reste la question essentielle de la provenance. Un service sérieux fournit ses codes clairement, indique le nombre d'écrans inclus, propose plusieurs formats (Xtream, M3U, MAC) selon votre matériel et répond aux demandes d'assistance. Si vous cherchez un point de départ, <a href="https://liensiptv.site">ce fournisseur IPTV</a> détaille ses formules et les formats de connexion pris en charge. Dans tous les cas, assurez-vous que les contenus proposés sont diffusés dans le respect des droits applicables dans votre pays.</p>
+
+<h2>En résumé</h2>
+<p>Un code IPTV n'a rien de mystérieux : c'est une clé qui permet à votre application de prouver au serveur que vous êtes abonné. Les identifiants Xtream offrent l'interface la plus riche, le lien M3U la compatibilité la plus large, et l'adresse MAC un lien direct avec un appareil précis. En comprenant ce qui se passe à chaque étape de la connexion, vous saurez choisir le format adapté à votre matériel, interpréter un refus de connexion et garder vos accès à l'abri des regards indiscrets.</p>
+  </article>
+  <footer>Published 2026-12-25</footer>
+</body>
+</html>
