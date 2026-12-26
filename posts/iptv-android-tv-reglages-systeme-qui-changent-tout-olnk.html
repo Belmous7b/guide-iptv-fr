@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPTV sur Android TV : les réglages système qui changent tout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>IPTV sur Android TV : les réglages système qui changent tout</h1>
+    <p>Vous avez installé une application IPTV sur votre téléviseur ou votre box Android TV, saisi vos identifiants, et les chaînes s'affichent. Pourtant, l'image saccade sur les matchs, le son se décale par moments et l'interface rame quand vous changez de chaîne. Dans bien des cas, le problème ne vient ni de l'abonnement ni de la connexion, mais de réglages système laissés par défaut. Ce guide passe en revue les paramètres d'Android TV et de Google TV qui ont un vrai impact sur la lecture des flux, et explique comment les ajuster.</p>
+
+<h2>Comprendre ce que votre appareil doit encaisser</h2>
+<p>Un flux IPTV, c'est une vidéo compressée (généralement en H.264 ou en H.265/HEVC) envoyée en continu par un serveur. Votre appareil doit la recevoir, la stocker brièvement en mémoire tampon, la décoder puis l'afficher au bon rythme. Chacune de ces étapes peut devenir un goulot d'étranglement.</p>
+<p>Les téléviseurs Android d'entrée de gamme et certaines box bon marché disposent de processeurs modestes et de peu de mémoire vive. Ils lisent correctement une chaîne HD, mais peinent dès qu'il faut gérer un flux 4K en HEVC, un guide des programmes volumineux et des applications qui tournent en arrière-plan. L'objectif des réglages qui suivent est simple : <strong>libérer des ressources et confier le travail aux bons composants</strong>.</p>
+
+<h2>Les réglages du lecteur : décodage et fréquence d'image</h2>
+<h3>Privilégier le décodage matériel</h3>
+<p>La plupart des lecteurs IPTV (TiviMate, IPTV Smarters, OTT Navigator, Kodi, VLC…) proposent un choix entre décodage <em>matériel</em> et décodage <em>logiciel</em>. Le décodage matériel utilise la puce vidéo dédiée de l'appareil : il est plus économe et plus fluide. Le décodage logiciel sollicite le processeur principal, ce qui peut provoquer des saccades sur les flux exigeants.</p>
+<p>Commencez donc toujours par le mode matériel. Ne passez en logiciel qu'en cas de problème précis : écran noir avec le son, artefacts verts, ou chaîne qui refuse de démarrer. Certains lecteurs permettent de définir ce choix chaîne par chaîne, ce qui évite de pénaliser toute la liste pour un seul flux capricieux.</p>
+<h3>Activer la correspondance de la fréquence d'image</h3>
+<p>Les chaînes européennes diffusent souvent en 25 ou 50 images par seconde, alors que beaucoup d'appareils Android TV affichent par défaut en 60 Hz. Ce décalage produit un léger tremblement, très visible sur les panoramiques et les scènes de sport. Pour y remédier :</p>
+<ul>
+<li>dans les paramètres d'Android TV, cherchez une option du type <strong>« Correspondance de la fréquence d'images »</strong> ou <strong>« Match frame rate »</strong> (souvent dans Affichage et son, ou Paramètres avancés) ;</li>
+<li>dans votre lecteur IPTV, activez l'option équivalente, parfois appelée « AFR » ou « Auto frame rate » ;</li>
+<li>réglez si possible la sortie vidéo de la box sur la résolution native de votre écran plutôt que sur un mode automatique qui change sans cesse.</li>
+</ul>
+<p>Lors du changement de chaîne, l'écran peut devenir noir une seconde le temps que le téléviseur bascule de fréquence. C'est normal et c'est le signe que le réglage fonctionne.</p>
+
+<h2>Le réseau : la base d'une lecture stable</h2>
+<p>Aucun réglage logiciel ne compensera une connexion instable. Sur Android TV, quelques points méritent une attention particulière.</p>
+<ol>
+<li><strong>Le câble Ethernet avant tout.</strong> Si votre box ou votre téléviseur possède un port RJ45, utilisez-le. Le Wi-Fi est sensible aux murs, aux appareils voisins et aux interférences, ce qui se traduit par des micro-coupures.</li>
+<li><strong>Le Wi-Fi 5 GHz si le câble est impossible.</strong> Cette bande est généralement moins encombrée que le 2,4 GHz, à condition que l'appareil ne soit pas trop éloigné de la box internet.</li>
+<li><strong>Attention à certains adaptateurs.</strong> Sur plusieurs modèles, le port Ethernet intégré est limité à 100 Mb/s. Ce débit suffit largement pour une chaîne, même en 4K, mais un adaptateur USB Gigabit peut aider si vous constatez des limitations.</li>
+<li><strong>Le DNS.</strong> Certains fournisseurs d'accès filtrent ou ralentissent la résolution de noms. Définir un DNS public dans les paramètres réseau avancés peut accélérer le chargement des listes de chaînes.</li>
+</ol>
+<p>Dans votre lecteur, pensez aussi à la <strong>taille de la mémoire tampon</strong>. Augmenter le buffer retarde un peu le démarrage de la chaîne, mais absorbe mieux les variations de débit. C'est un compromis à tester selon votre connexion.</p>
+
+<h2>Mémoire, stockage et applications parasites</h2>
+<p>Android TV accumule avec le temps des données en cache, des mises à jour automatiques et des services qui tournent en tâche de fond. Sur un appareil doté de peu de mémoire, cela se ressent directement sur la fluidité.</p>
+<ul>
+<li><strong>Videz le cache du lecteur IPTV</strong> de temps en temps via Paramètres &gt; Applications. Évitez en revanche « Effacer les données », qui supprime aussi votre configuration.</li>
+<li><strong>Désactivez les applications préinstallées</strong> que vous n'utilisez jamais : elles occupent de la mémoire et lancent parfois des processus au démarrage.</li>
+<li><strong>Limitez le guide des programmes (EPG)</strong> aux jours dont vous avez réellement besoin. Un EPG chargé sur deux semaines pour des milliers de chaînes alourdit considérablement l'application.</li>
+<li><strong>Masquez les catégories inutiles</strong> de votre liste : moins de chaînes affichées, c'est une navigation plus réactive.</li>
+<li><strong>Redémarrez réellement l'appareil</strong> de temps en temps. La mise en veille ne libère pas la mémoire comme un redémarrage complet.</li>
+</ul>
+<p>Activer les options pour développeurs permet aussi de réduire ou supprimer les animations de l'interface. Le gain est modeste, mais perceptible sur les modèles les plus lents.</p>
+
+<h2>Quand les réglages ne suffisent plus</h2>
+<p>Si, après tous ces ajustements, les coupures persistent uniquement aux heures de forte affluence, par exemple pendant les grands matchs, la cause se trouve probablement côté serveur. Un bon test consiste à lancer la même chaîne sur un autre appareil du foyer : si le problème est identique partout, votre box Android n'y est pour rien.</p>
+<p>Dans ce cas, mieux vaut se tourner vers un fournisseur dont l'infrastructure tient la charge et qui propose des flux bien encodés, compatibles avec les principaux lecteurs Android. Si vous cherchez une solution de ce type, <a href="https://iptvtunisie.site">ce service de streaming fiable</a> mérite d'être testé, idéalement avec une période d'essai pour vérifier la stabilité sur votre propre matériel.</p>
+<p>Enfin, gardez en tête les limites physiques de l'appareil. Une box vieillissante qui ne décode pas le HEVC en matériel ne lira jamais correctement la 4K, quels que soient les réglages. Dans ce cas, choisir la version HD des chaînes est souvent plus agréable qu'une 4K qui saccade.</p>
+
+<h2>En résumé</h2>
+<p>Une IPTV fluide sur Android TV repose sur trois piliers : un lecteur bien configuré (décodage matériel, correspondance de la fréquence d'image, mémoire tampon adaptée), une connexion réseau stable, de préférence filaire, et un système allégé de tout ce qui consomme inutilement des ressources. Prenez le temps de modifier ces paramètres un par un et de tester après chaque changement : vous saurez ainsi précisément ce qui améliore la lecture sur votre appareil.</p>
+  </article>
+  <footer>Published 2026-12-26</footer>
+</body>
+</html>
