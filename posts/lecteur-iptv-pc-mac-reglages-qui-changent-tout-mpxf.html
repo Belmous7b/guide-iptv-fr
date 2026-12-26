@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur IPTV sur PC et Mac : les réglages qui changent tout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Lecteur IPTV sur PC et Mac : les réglages qui changent tout</h1>
+    <p>Installer VLC, Kodi ou IINA ne prend que quelques minutes. Par contre, peu de gens prennent le temps de régler leur lecteur une fois qu'il est installé. Pourtant, plusieurs problèmes qu'on met souvent sur le dos du fournisseur peuvent venir de là : saccades, image en dents de scie sur les chaînes en direct, ventilateur qui tourne à fond ou guide des programmes décalé d'une heure. Ce guide ne compare pas les logiciels entre eux. Il explique les <strong>réglages à vérifier une fois votre lecteur installé</strong>, que vous soyez sur Windows ou sur macOS.</p>
+
+<h2>Le cache réseau : un petit stock d'avance contre les micro-coupures</h2>
+<p>Un flux IPTV arrive par petits morceaux. Le lecteur en garde une partie d'avance en mémoire, c'est ce qu'on appelle le cache (ou tampon). Si ce stock est trop petit, le moindre ralentissement de votre connexion interrompt l'image. S'il est trop grand, la chaîne met plus de temps à démarrer et le zapping devient lent.</p>
+<h3>Dans VLC</h3>
+<p>Ouvrez les <em>Préférences</em>, cochez <strong>« Tout »</strong> en bas à gauche pour voir les paramètres avancés, puis allez dans <em>Entrée / Codecs</em>. Le champ <strong>« Mise en cache réseau (ms) »</strong> est réglé à 1000 millisecondes par défaut. Si l'image se fige de temps en temps, montez par paliers (2000, puis 3000 ms) et testez entre chaque essai. Ne poussez pas plus loin que nécessaire : chaque seconde de cache en plus, c'est une seconde d'attente de plus à chaque changement de chaîne.</p>
+<h3>Dans Kodi</h3>
+<p>Kodi gère son cache vidéo de deux façons. Sur les versions récentes, une partie des réglages se trouve dans les paramètres en mode expert. Sur toutes les versions, vous pouvez aussi utiliser le fichier <em>advancedsettings.xml</em>, placé dans le dossier userdata. Deux valeurs comptent surtout : la taille de mémoire allouée au cache et le facteur de lecture (<em>readfactor</em>), qui fixe la vitesse à laquelle Kodi remplit ce stock. Augmentez la mémoire seulement si votre machine a assez de RAM.</p>
+<h3>Dans mpv et IINA</h3>
+<p>mpv, et IINA qui est construit dessus sur Mac, permettent de régler la durée du cache en secondes. Dans IINA, les options se trouvent dans l'onglet <em>Réseau</em> des préférences. Avec mpv, il suffit d'ajouter une ligne dans le fichier de configuration <em>mpv.conf</em>.</p>
+
+<h2>Le décodage matériel : soulager le processeur</h2>
+<p>Par défaut, certains lecteurs décodent la vidéo avec le processeur. C'est le cas notamment des flux en HEVC (H.265), de plus en plus courants pour la 4K. Sur un portable, cela fait chauffer la machine, vide la batterie et peut faire perdre des images. Or la puce graphique sait faire ce travail beaucoup plus efficacement.</p>
+<ul>
+<li><strong>VLC sous Windows</strong> : dans <em>Entrée / Codecs</em>, réglez « Décodage matériel accéléré » sur <em>Direct3D11</em> ou <em>DXVA2</em>, ou laissez-le sur automatique.</li>
+<li><strong>VLC et IINA sous macOS</strong> : le décodage passe par <em>VideoToolbox</em>, l'outil d'Apple prévu pour ça. Vérifiez qu'il est bien activé dans les préférences.</li>
+<li><strong>mpv</strong> : la ligne <em>hwdec=auto</em> dans <em>mpv.conf</em> active le décodage matériel quand votre matériel le permet.</li>
+<li><strong>Kodi</strong> : dans <em>Paramètres &gt; Lecteur &gt; Vidéos</em>, activez l'accélération matérielle proposée pour votre système.</li>
+</ul>
+<p>Attention : si vous voyez des carrés verts, des blocs de pixels ou un écran noir après avoir activé l'option, revenez au décodage par le processeur pour cette chaîne. Le problème vient sûrement d'une incompatibilité entre le pilote graphique et le flux. Mettre à jour le pilote suffit souvent à le régler.</p>
+
+<h2>Désentrelacement et image : soigner le direct</h2>
+<p>Beaucoup de chaînes de télévision sont encore diffusées en <strong>entrelacé</strong> (1080i). Sur un écran d'ordinateur, cela fait apparaître des lignes horizontales en dents de scie sur les mouvements rapides. On le remarque surtout sur le sport et les bandeaux qui défilent en bas de l'écran.</p>
+<ol>
+<li>Dans VLC, ouvrez le menu <em>Vidéo &gt; Désentrelacer</em> et choisissez <em>Automatique</em>, puis essayez les modes <em>Yadif</em> ou <em>Yadif (2x)</em>, qui donnent souvent les mouvements les plus fluides.</li>
+<li>Dans Kodi, pendant la lecture, ouvrez les réglages vidéo et réglez le désentrelacement sur automatique.</li>
+<li>Dans mpv et IINA, l'option de désentrelacement s'active d'un raccourci ou dans les réglages de lecture.</li>
+</ol>
+<p>Pensez aussi au format d'image. Si les personnages paraissent écrasés ou étirés, forcez le rapport 16:9 dans le menu vidéo au lieu de laisser le lecteur choisir tout seul.</p>
+
+<h2>Guide des programmes, son et confort au quotidien</h2>
+<p>Le guide électronique des programmes (EPG) est le réglage qui pose le plus de questions. Il est généralement fourni sous forme d'une adresse XMLTV, à part de la liste de chaînes. Dans Kodi, avec l'extension <em>PVR IPTV Simple Client</em>, on la renseigne dans la section EPG. Si les horaires sont décalés, utilisez le <strong>décalage horaire</strong> prévu dans ce même menu, au lieu de changer l'heure de votre ordinateur. Pour que le guide fonctionne, chaque chaîne de votre liste doit aussi avoir le même identifiant que dans le fichier XMLTV.</p>
+<p>Pour le son, si votre ordinateur est relié à un ampli home cinéma, activez la sortie <em>passthrough</em> : le son Dolby Digital est alors transmis tel quel à l'ampli sans être modifié. Si vous écoutez au casque ou sur les haut-parleurs du portable, laissez ce réglage désactivé, sinon vous risquez de ne rien entendre sur certaines chaînes.</p>
+<p>Tous ces réglages servent à mieux profiter d'un flux, mais ils ne peuvent pas compenser une source instable. Avant de passer des heures à tout ajuster, assurez-vous que votre service est fiable. Des sites comme <a href="https://abonnementiptv.libjs.dev">Abonnement IPTV</a> présentent des offres compatibles avec les lecteurs pour ordinateur cités ici, ce qui vous permet de partir sur une base stable avant de peaufiner vos réglages.</p>
+<p>Dernier conseil : <strong>sauvegardez votre configuration</strong>. Faites une copie du fichier <em>mpv.conf</em>, du dossier userdata de Kodi ou de vos préférences VLC. Le jour où vous réinstallez votre système ou changez d'ordinateur, vous n'aurez pas à tout refaire.</p>
+
+<h2>En résumé</h2>
+<p>Un lecteur IPTV bien réglé fait souvent mieux qu'un logiciel plus connu laissé tel quel. Commencez par le cache réseau si l'image se coupe. Activez le décodage matériel si la machine chauffe. Réglez le désentrelacement pour un direct plus propre. Enfin, configurez l'EPG pour retrouver un vrai guide télé. Changez un seul réglage à la fois et testez-le sur plusieurs chaînes : c'est le meilleur moyen de savoir ce qui a vraiment amélioré les choses.</p>
+  </article>
+  <footer>Published 2026-12-26</footer>
+</body>
+</html>
