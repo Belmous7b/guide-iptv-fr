@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Android TV et IPTV : les réglages système qui changent tout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Box Android TV et IPTV : les réglages système qui changent tout</h1>
+    <p>Vous avez branché votre box Android TV, installé une application IPTV et ajouté votre playlist. Pourtant, l'image saccade sur les matchs, les menus rament et certaines chaînes mettent du temps à se lancer. Bien souvent, l'application et l'abonnement n'y sont pour rien. Ce sont les <strong>réglages d'Android TV</strong> eux-mêmes, laissés par défaut, qui posent problème. Ce guide passe en revue les paramètres système qui comptent vraiment pour regarder l'IPTV dans de bonnes conditions, que vous ayez une box, une clé Google TV ou un téléviseur sous Android TV.</p>
+
+<h2>Android TV ou Google TV : ce qui change pour l'IPTV</h2>
+<p>Google TV n'est pas un système à part : c'est une interface posée sur Android TV. Pour l'IPTV, la différence se voit surtout dans la façon d'installer les applications et dans la page d'accueil, qui met en avant les recommandations des services de streaming.</p>
+<p>Dans les deux cas, vous pouvez installer un lecteur IPTV depuis le Google Play Store, ce qui reste la solution la plus simple et la plus sûre. Si votre lecteur n'y est pas disponible, Android autorise l'installation d'un fichier APK. Il faut alors autoriser les <em>sources inconnues</em> application par application (par exemple pour le gestionnaire de fichiers ou l'application Downloader), dans les paramètres de sécurité. Prenez le réflexe de retirer cette autorisation une fois l'installation terminée, et ne téléchargez que depuis le site officiel du développeur.</p>
+
+<h2>Le réseau : la base de tout</h2>
+<p>Un flux IPTV, c'est un flux continu de données. La moindre baisse de débit ou hausse de latence se traduit par une mise en mémoire tampon. Avant de toucher au reste, vérifiez ces points :</p>
+<ul>
+<li><strong>Privilégiez l'Ethernet</strong> dès que votre box a un port réseau. Un câble évite les interférences et les variations du Wi-Fi. Si la box est loin de la box internet, un kit CPL de bonne qualité est souvent plus stable qu'un Wi-Fi 2,4 GHz.</li>
+<li><strong>En Wi-Fi, choisissez la bande 5 GHz</strong> quand le routeur est dans la même pièce ou juste à côté. Le 2,4 GHz porte plus loin mais il est plus lent et plus encombré.</li>
+<li><strong>Méfiez-vous des ports Ethernet 100 Mbit/s</strong> que l'on trouve sur certaines box d'entrée de gamme. Ils suffisent en général pour un flux HD, mais laissent moins de marge pour la 4K.</li>
+<li><strong>Changez les serveurs DNS</strong> si les chaînes se lancent lentement. Certaines box le permettent dans les réglages réseau avancés en passant en IP statique. Le gain est variable, mais le test ne coûte rien.</li>
+</ul>
+
+<h2>Affichage et fréquence d'images : la fluidité se joue ici</h2>
+<p>C'est le réglage le plus souvent négligé, alors que c'est lui qui provoque les fameuses micro-saccades sur les plans en mouvement.</p>
+<h3>Accorder la fréquence d'affichage au contenu</h3>
+<p>Les chaînes européennes sont diffusées en 50 images par seconde (ou 25), alors que beaucoup de box affichent en 60 Hz par défaut. Ce décalage oblige le système à répéter des images de façon irrégulière, d'où un défilement saccadé, surtout visible sur les travellings et le sport. Deux solutions :</p>
+<ol>
+<li>Dans <strong>Paramètres &gt; Écran et son &gt; Résolution</strong> (l'intitulé varie selon les fabricants), choisissez un mode en 50 Hz si vous regardez surtout des chaînes françaises.</li>
+<li>Mieux encore, activez la fonction de <strong>changement automatique de fréquence</strong> (souvent appelée AFR ou « Ajuster la fréquence d'images ») si elle est disponible, dans le système ou directement dans votre lecteur IPTV. Le téléviseur bascule alors en 50 ou 60 Hz selon ce que vous regardez.</li>
+</ol>
+<h3>Résolution et HDR</h3>
+<p>Réglez la sortie sur la résolution native de votre écran. Pour le HDR, évitez de le forcer en permanence : les contenus SDR, qui sont la majorité en IPTV, peuvent alors paraître délavés ou trop sombres. Choisissez plutôt le mode qui n'active le HDR que lorsque le contenu en contient.</p>
+
+<h2>Le lecteur IPTV : décodage, mémoire tampon et cache</h2>
+<p>Une fois le système bien réglé, il reste à ajuster l'application. La plupart des lecteurs sérieux proposent plusieurs options utiles :</p>
+<ul>
+<li><strong>Décodage matériel ou logiciel</strong> : le décodage matériel s'appuie sur la puce de la box et soulage le processeur. C'est le meilleur choix dans la grande majorité des cas. Si une chaîne précise affiche un écran noir ou des artefacts, passez-la en décodage logiciel pour comparer.</li>
+<li><strong>Taille de la mémoire tampon</strong> : l'augmenter rend la lecture plus tolérante aux petites variations de débit, au prix d'un démarrage un peu plus lent. À tester si votre connexion est irrégulière.</li>
+<li><strong>Lecteur interne ou externe</strong> : certaines applications permettent d'utiliser un autre lecteur vidéo. Utile si l'un gère mieux un format qu'un autre.</li>
+</ul>
+<p>Pensez aussi à l'entretien. Le guide des programmes (EPG) et les miniatures prennent de la place au fil du temps. Dans <strong>Paramètres &gt; Applications</strong>, sélectionnez votre lecteur puis <em>Vider le cache</em> si l'interface ralentit. Ne faites pas « Effacer les données » sans avoir noté vos identifiants : cela remet l'application à zéro.</p>
+<p>Enfin, tout ce travail ne sert à rien si la source elle-même est instable. Un service fiable, avec des serveurs bien dimensionnés et un support réactif, fait autant pour votre confort que n'importe quel réglage. Des fournisseurs comme <a href="https://netiptvfr.site">Net IPTV FR</a> fournissent des identifiants compatibles avec les principaux lecteurs Android TV, ce qui simplifie la configuration décrite plus haut.</p>
+
+<h2>Garder une box réactive sur la durée</h2>
+<p>Les box Android TV ont souvent peu de mémoire vive et de stockage. Quelques habitudes évitent qu'elles deviennent lentes au bout de quelques mois :</p>
+<ul>
+<li><strong>Désinstallez les applications inutiles</strong>, surtout celles qui tournent en arrière-plan.</li>
+<li><strong>Gardez de l'espace libre</strong> : un stockage presque plein ralentit tout le système.</li>
+<li><strong>Appliquez les mises à jour</strong> du système et de votre lecteur, qui corrigent souvent des problèmes de lecture. Si une mise à jour du lecteur pose problème, consultez les notes de version avant de chercher ailleurs.</li>
+<li><strong>Redémarrez vraiment la box</strong> de temps en temps. La mise en veille ne vide pas la mémoire, contrairement à un redémarrage complet depuis les paramètres.</li>
+<li><strong>Désactivez les animations</strong> via les options pour les développeurs (accessibles en appuyant plusieurs fois sur le numéro de build dans « À propos ») si les menus vous semblent lents. Ne modifiez pas les autres options de ce menu si vous ne savez pas à quoi elles servent.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>Sur Android TV, une IPTV fluide ne dépend pas seulement de l'abonnement. Une connexion filaire ou un Wi-Fi 5 GHz bien placé, une fréquence d'affichage adaptée aux chaînes en 50 Hz, le décodage matériel et un minimum d'entretien règlent la plupart des saccades et lenteurs. Procédez dans l'ordre : réseau, affichage, puis lecteur, en testant à chaque étape. Vous saurez ainsi précisément quel réglage a fait la différence sur votre matériel.</p>
+  </article>
+  <footer>Published 2026-12-26</footer>
+</body>
+</html>
