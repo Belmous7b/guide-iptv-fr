@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur IPTV sur PC et Mac : les réglages cachés pour une image parfaite</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Lecteur IPTV sur PC et Mac : les réglages cachés pour une image parfaite</h1>
+    <p>Installer un lecteur IPTV sur son ordinateur ne prend que quelques minutes. Pourtant, beaucoup d'utilisateurs s'arrêtent là et gardent les réglages par défaut. Résultat : une image qui scintille sur les matchs, un son légèrement décalé ou un ventilateur qui tourne à fond pendant un film. La plupart de ces défauts ne viennent ni de l'abonnement ni de la connexion. Ils viennent de quelques options enfouies dans les menus. Ce guide passe en revue les réglages qui changent vraiment l'expérience sur VLC, MPV, IINA et Kodi.</p>
+
+<h2>Le décodage matériel : soulager le processeur</h2>
+<p>Par défaut, certains lecteurs décodent la vidéo avec le processeur (décodage logiciel). Sur un flux HD ou 4K encodé en H.264 ou en HEVC (H.265), cela peut faire chauffer un portable et provoquer des images saccadées, même avec une excellente connexion. Le <strong>décodage matériel</strong> confie ce travail à la puce graphique, conçue précisément pour cela.</p>
+<h3>Où l'activer selon votre lecteur</h3>
+<ul>
+<li><strong>VLC</strong> : Outils &gt; Préférences &gt; Entrée / Codecs, puis l'option <em>Décodage accéléré matériellement</em>. Sur Windows, choisissez « Automatique » ou « DirectX Video Acceleration (DXVA) 2.0 ».</li>
+<li><strong>MPV</strong> : ajoutez la ligne <em>hwdec=auto-safe</em> dans le fichier de configuration <em>mpv.conf</em>. Le lecteur choisira la méthode adaptée à votre carte graphique.</li>
+<li><strong>IINA</strong> (Mac) : Réglages &gt; Vidéo/Audio, case <em>Activer le décodage matériel</em>. Elle est généralement cochée d'origine, mais mérite une vérification.</li>
+<li><strong>Kodi</strong> : Paramètres &gt; Lecteur &gt; Vidéos, en mode d'affichage « Avancé » ou « Expert ». Activez DXVA2 sous Windows ou VideoToolbox sous macOS.</li>
+</ul>
+<p>Si vous constatez des artefacts verts ou un écran noir après activation, revenez au mode logiciel pour ce flux précis : certains pilotes graphiques anciens gèrent mal certains formats. Mettre à jour le pilote règle souvent le problème.</p>
+
+<h2>Le désentrelacement : la clé des chaînes sportives</h2>
+<p>De nombreuses chaînes de télévision diffusent encore en <strong>1080i</strong>, c'est-à-dire en vidéo entrelacée. Sur un écran d'ordinateur, qui affiche en progressif, cela se traduit par des lignes en dents de peigne visibles sur les mouvements rapides : ballon, défilement de texte, travellings.</p>
+<p>Le désentrelacement reconstruit des images complètes. Dans VLC, il se trouve dans le menu Vidéo &gt; Désentrelacer. Placez-le sur « Automatique » et choisissez l'algorithme <em>Yadif (2x)</em>, qui double la fréquence d'images et offre une fluidité nettement supérieure sur le sport. Dans MPV, la touche <strong>d</strong> active ou désactive le désentrelacement à la volée, et l'option <em>deinterlace=auto</em> dans <em>mpv.conf</em> l'applique automatiquement aux flux concernés. Kodi propose aussi un choix de méthode dans les réglages vidéo accessibles pendant la lecture.</p>
+<p>Inutile en revanche de forcer le désentrelacement sur un film en progressif : cela peut légèrement adoucir l'image sans aucun bénéfice.</p>
+
+<h2>Son décalé et cache réseau : les deux réglages de confort</h2>
+<h3>Corriger la synchronisation audio</h3>
+<p>Un décalage entre les lèvres et la voix est particulièrement pénible. Il peut venir du flux lui-même ou de votre sortie audio, notamment avec un casque Bluetooth, qui introduit une latence. Plutôt que de changer de chaîne, ajustez le délai :</p>
+<ol>
+<li>Dans VLC, les touches <strong>J</strong> et <strong>K</strong> avancent ou retardent le son par pas de 50 millisecondes (sur Mac, utilisez les raccourcis équivalents indiqués dans le menu Audio).</li>
+<li>Dans MPV, les touches <strong>Ctrl +</strong> et <strong>Ctrl -</strong> remplissent le même rôle.</li>
+<li>Dans IINA et Kodi, le réglage <em>Décalage audio</em> se trouve dans le panneau audio pendant la lecture.</li>
+</ol>
+<p>Notez la valeur qui fonctionne : si le décalage vient de votre casque, il sera le même sur toutes les chaînes.</p>
+<h3>Ajuster la mise en cache</h3>
+<p>La mise en cache réseau correspond à la quantité de vidéo que le lecteur garde en réserve avant d'afficher l'image. Une valeur trop faible expose aux coupures au moindre ralentissement ; une valeur trop haute retarde le démarrage et le zapping. Dans VLC, l'option <em>Mise en cache réseau (ms)</em> apparaît dans les préférences avancées (cochez « Tout » en bas à gauche, puis Entrée / Codecs). Augmentez-la progressivement si vous subissez des micro-coupures, en acceptant un zapping un peu plus lent. Il n'existe pas de valeur magique : tout dépend de votre réseau et du serveur.</p>
+
+<h2>Mise à l'échelle et affichage : tirer parti de votre écran</h2>
+<p>Regarder une chaîne en 720p sur un écran 1440p ou 4K oblige le lecteur à agrandir l'image. La qualité de cet agrandissement varie selon l'algorithme utilisé. MPV est réputé sur ce point : le profil <em>profile=gpu-hq</em> (ou <em>high-quality</em> dans les versions récentes) active des filtres de mise à l'échelle plus fins, à condition que votre carte graphique suive.</p>
+<p>Quelques réflexes simples complètent ces réglages :</p>
+<ul>
+<li>Lancez la lecture <strong>en plein écran</strong> plutôt qu'en fenêtre redimensionnée, pour éviter des mises à l'échelle inutiles.</li>
+<li>Sur un portable, branchez le secteur : en mode économie d'énergie, Windows et macOS brident parfois la puce graphique.</li>
+<li>Vérifiez que le rapport d'aspect est sur « Par défaut » pour ne pas obtenir une image étirée.</li>
+<li>Fermez les onglets de navigateur gourmands, surtout ceux qui lisent eux-mêmes de la vidéo.</li>
+</ul>
+<p>Pour aller plus loin sur l'organisation de vos chaînes, de vos favoris et de vos appareils, le blog <a href="https://strongiptvfr.site/blog">strongiptvfr.site</a> regroupe des tutoriels pratiques qui complètent bien ces réglages techniques.</p>
+
+<h2>Conclusion : quelques minutes de réglage, des heures de confort</h2>
+<p>Un lecteur IPTV bien configuré fait souvent plus de différence qu'un changement de logiciel. Activez le décodage matériel, laissez le désentrelacement en automatique pour les chaînes en 1080i, corrigez le décalage audio une fois pour toutes et ajustez le cache à votre réseau. Procédez <em>un réglage à la fois</em> et testez sur la même chaîne : vous saurez exactement ce qui améliore l'image et ce qui ne sert à rien chez vous. Votre ordinateur deviendra alors un écran de télévision aussi agréable qu'une box dédiée.</p>
+  </article>
+  <footer>Published 2026-12-27</footer>
+</body>
+</html>
