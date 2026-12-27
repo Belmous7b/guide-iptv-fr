@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPTV sur ordinateur : régler son lecteur PC ou Mac pour éviter les saccades</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>IPTV sur ordinateur : régler son lecteur PC ou Mac pour éviter les saccades</h1>
+    <p>Vous avez déjà installé votre lecteur IPTV sur votre ordinateur, la liste de chaînes s'affiche bien, et pourtant l'image saccade, le son se décale ou le ventilateur tourne à fond dès qu'un match commence. Le plus souvent, le logiciel n'y est pour rien : ce sont ses réglages par défaut qui ne conviennent pas au streaming en direct. Ce guide ne compare pas les lecteurs. Il vous montre comment <strong>régler celui que vous utilisez déjà</strong>, sous Windows comme sous macOS.</p>
+
+<h2>Pourquoi un ordinateur puissant peut quand même saccader</h2>
+<p>Lire un flux IPTV en direct, c'est autre chose que lire un fichier vidéo enregistré sur le disque. Les données arrivent en continu, à un rythme qui varie, et le lecteur doit les décoder au fil de l'eau. Trois éléments entrent en jeu :</p>
+<ul>
+<li><strong>Le décodage</strong> : il peut être fait par le processeur (logiciel) ou par la puce graphique (matériel). Le décodage logiciel d'un flux HEVC en 4K peut suffire à saturer un portable d'entrée de gamme.</li>
+<li><strong>La mémoire tampon</strong> : une réserve de quelques secondes de vidéo qui absorbe les petites irrégularités du réseau. Si elle est trop petite, la moindre baisse de débit se voit à l'écran.</li>
+<li><strong>La gestion de l'énergie</strong> : un système en mode économie bride le processeur et la carte graphique, parfois sans que vous le remarquiez.</li>
+</ul>
+<p>Avec ces trois leviers bien réglés, la plupart des problèmes disparaissent.</p>
+
+<h2>Activer le décodage matériel, le réglage le plus utile</h2>
+<p>Les processeurs graphiques récents, qu'il s'agisse d'Intel, AMD, NVIDIA ou des puces Apple Silicon, savent décoder le H.264 et, selon les générations, le HEVC. Quand c'est la puce graphique qui s'en charge, le processeur est soulagé, l'ordinateur chauffe moins et la lecture est plus stable.</p>
+<h3>Dans VLC</h3>
+<p>Ouvrez <em>Outils &gt; Préférences</em> (sur Mac : <em>VLC &gt; Réglages</em>), puis la section <em>Entrée / Codecs</em>. Dans le menu <em>Décodage matériel</em>, choisissez <strong>Automatique</strong>. Sous Windows, VLC utilise alors DirectX (D3D11 ou DXVA2). Sur Mac, il passe par VideoToolbox. Redémarrez le lecteur pour que le changement prenne effet.</p>
+<h3>Dans Kodi</h3>
+<p>Allez dans <em>Paramètres &gt; Lecteur &gt; Vidéos</em>. Si les options avancées sont masquées, passez le niveau de réglages en mode <em>Avancé</em> ou <em>Expert</em>. Vérifiez ensuite que l'accélération matérielle est activée : DXVA2 sous Windows, VideoToolbox sur macOS.</p>
+<h3>Dans mpv et IINA</h3>
+<p>IINA repose sur mpv et active en général le décodage matériel par défaut. Vous le trouverez dans ses préférences, onglet <em>Vidéo/Audio</em>. Avec mpv utilisé seul, ajoutez la ligne <code>hwdec=auto-safe</code> dans votre fichier de configuration <code>mpv.conf</code>.</p>
+<p>Si, une fois l'option activée, vous voyez des artefacts verts ou un écran noir, revenez au décodage logiciel. Certains pilotes graphiques anciens gèrent mal certains flux. Mettez d'abord à jour vos pilotes avant d'abandonner l'option.</p>
+
+<h2>Ajuster la mise en cache réseau</h2>
+<p>La mise en cache, c'est la marge de sécurité du lecteur. Une valeur plus haute retarde un peu le démarrage et le changement de chaîne, mais protège contre les coupures. Une valeur basse donne un zapping rapide, au prix d'une lecture plus fragile.</p>
+<ol>
+<li><strong>VLC</strong> : dans les préférences, cliquez sur <em>Tout</em> en bas à gauche pour afficher les réglages avancés, puis allez dans <em>Entrée / Codecs</em>. Modifiez la valeur <em>Mise en cache réseau (ms)</em>. Augmentez-la par paliers, par exemple jusqu'à deux ou trois secondes, et testez à chaque fois.</li>
+<li><strong>mpv</strong> : les options <code>cache=yes</code> et <code>demuxer-readahead-secs</code> permettent de régler combien de secondes sont préchargées.</li>
+<li><strong>Kodi</strong> : les réglages du cache réseau se trouvent dans un fichier <code>advancedsettings.xml</code>. C'est à réserver aux utilisateurs à l'aise, car une mauvaise syntaxe sera simplement ignorée.</li>
+</ol>
+<p>Augmentez par petits paliers. Un cache trop grand ne règle rien si le problème vient du serveur et rend juste le zapping pénible.</p>
+
+<h2>Les réglages système qu'on oublie</h2>
+<p>Le lecteur peut être parfaitement configuré et rester gêné par le système. Vérifiez ces points avant de chercher plus loin :</p>
+<ul>
+<li><strong>Mode d'alimentation</strong> : sous Windows, passez en mode <em>Performances équilibrées</em> ou <em>Meilleures performances</em> quand le portable est sur secteur. Sur Mac, désactivez le <em>Mode économie d'énergie</em> pendant le visionnage.</li>
+<li><strong>Carte graphique utilisée</strong> : sur les PC qui ont deux puces graphiques, vous pouvez dans <em>Paramètres &gt; Système &gt; Affichage &gt; Graphiques</em> attribuer votre lecteur à la puce la plus performante.</li>
+<li><strong>Applications en arrière-plan</strong> : un navigateur chargé d'onglets, une synchronisation cloud ou une mise à jour en cours consomment de la bande passante et des ressources.</li>
+<li><strong>Fréquence de l'écran</strong> : la plupart des chaînes européennes sont diffusées en 50 images par seconde. Sur un écran à 60 Hz, de légers à-coups peuvent apparaître dans les panoramiques. Kodi propose une option pour adapter la fréquence d'affichage au contenu, et mpv offre des réglages de synchronisation vidéo pour lisser le rendu.</li>
+</ul>
+
+<h2>Soigner le confort : guide TV, favoris et source fiable</h2>
+<p>La fluidité ne fait pas tout. Un lecteur bien organisé change aussi l'expérience au quotidien. Si votre fournisseur propose un guide électronique au format XMLTV, renseignez son adresse dans le lecteur : Kodi le gère via l'extension <em>PVR IPTV Simple Client</em>, qui affiche alors une vraie grille des programmes. Créez une liste de favoris pour ne pas faire défiler des centaines de chaînes à chaque fois.</p>
+<p>Enfin, aucun réglage ne compensera un flux instable à la source. Quand les coupures reviennent sur toutes les chaînes et à toute heure malgré une configuration propre, le problème vient souvent du service lui-même. Il vaut alors mieux se tourner vers <a href="https://xenoniptv8k.site">un service de streaming fiable</a>, avec des serveurs stables et un guide TV à jour. Dans ce cas, mieux vaut tester sur une période d'essai avant de s'engager.</p>
+
+<h2>En résumé</h2>
+<p>Pour une IPTV fluide sur PC ou Mac, commencez par <strong>activer le décodage matériel</strong>, puis <strong>ajustez la mise en cache</strong> par petits paliers et <strong>vérifiez la gestion de l'énergie</strong> du système. Ces trois étapes prennent quelques minutes et suffisent dans la grande majorité des cas. Ajoutez un guide TV et des favoris, et votre ordinateur devient un vrai poste de télévision, confortable et stable, quel que soit le lecteur choisi.</p>
+  </article>
+  <footer>Published 2026-12-27</footer>
+</body>
+</html>
