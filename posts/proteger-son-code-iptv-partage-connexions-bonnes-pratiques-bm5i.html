@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protéger son code IPTV : partage, connexions et bonnes pratiques</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Protéger son code IPTV : partage, connexions et bonnes pratiques</h1>
+    <p>Un code IPTV, ce n'est pas qu'une suite de caractères à copier dans une application. C'est votre identité auprès du serveur. Il dit qui vous êtes, quand votre abonnement prend fin et combien d'appareils peuvent regarder en même temps. Pour éviter les coupures et les mauvaises surprises, il faut savoir comment ce code est vérifié et pourquoi il mérite d'être protégé comme un mot de passe.</p>
+
+<h2>Ce que votre code IPTV dit au serveur</h2>
+<p>Quand vous lancez une chaîne, votre application ne se contente pas de demander une vidéo. Elle envoie d'abord vos identifiants au serveur du fournisseur. Ces identifiants peuvent être un couple nom d'utilisateur et mot de passe, une URL de playlist qui les contient, ou l'adresse MAC de votre appareil. Le serveur s'en sert pour faire plusieurs vérifications :</p>
+<ul>
+<li><strong>La validité du compte</strong> : l'abonnement existe-t-il et est-il actif ?</li>
+<li><strong>La date d'expiration</strong> : la période payée est-elle encore en cours ?</li>
+<li><strong>Le nombre de connexions simultanées</strong> : combien de flux sont déjà ouverts avec ces identifiants ?</li>
+<li><strong>Les contenus autorisés</strong> : quels bouquets, quelles catégories et quelle vidéo à la demande sont inclus dans votre formule ?</li>
+</ul>
+<p>Si tout est en ordre, le serveur renvoie la liste des chaînes, le guide des programmes et les adresses des flux. Sinon, vous voyez un message d'erreur ou un écran noir. Cette vérification revient régulièrement, souvent à chaque changement de chaîne. C'est pour cela qu'un code partagé finit vite par causer des problèmes.</p>
+
+<h2>Les connexions simultanées : la règle qu'on oublie</h2>
+<p>La plupart des abonnements fixent un nombre maximal de flux ouverts en même temps. Ce plafond s'applique aux identifiants, pas à un appareil en particulier. Vous pouvez donc installer votre code sur la télévision du salon, la tablette et le smartphone. En revanche, si deux d'entre eux lisent une chaîne en même temps alors que votre formule n'autorise qu'une connexion, le serveur coupe l'un des deux flux, voire les deux.</p>
+<h3>Les signes d'un dépassement</h3>
+<p>Voici quelques symptômes typiques :</p>
+<ul>
+<li>une chaîne qui se coupe au bout de quelques secondes alors que votre connexion internet est stable ;</li>
+<li>un message du type « nombre maximal de connexions atteint » ;</li>
+<li>des coupures uniquement quand un autre membre du foyer regarde aussi ;</li>
+<li>des déconnexions alors que <em>personne</em> chez vous ne regarde : c'est souvent le signe que votre code circule ailleurs.</li>
+</ul>
+<p>Ce dernier cas mérite qu'on s'y arrête. Une application restée ouverte en arrière-plan sur un vieil appareil peut suffire à occuper une connexion. Avant de soupçonner une fuite, fermez complètement les applications IPTV sur tous vos appareils.</p>
+
+<h2>Pourquoi partager son code est une mauvaise idée</h2>
+<p>Donner ses identifiants à un ami semble pratique. En réalité, c'est la cause la plus fréquente des coupures répétées. Vous partagez la même limite de connexions, donc chacun de vous dérange l'autre. Et les problèmes ne s'arrêtent pas là.</p>
+<p>Beaucoup de fournisseurs surveillent les connexions venant d'adresses IP différentes, surtout quand elles sont éloignées géographiquement. Un code utilisé à plusieurs endroits en même temps peut être <strong>suspendu automatiquement</strong>, sans prévenir. La plupart des conditions d'utilisation interdisent d'ailleurs le partage hors du foyer. En cas de litige, vous aurez du mal à obtenir un remboursement.</p>
+<p>Il y a aussi la question du contrôle. Une fois votre code transmis, vous ne savez plus où il va. Une URL M3U contient souvent le nom d'utilisateur et le mot de passe en clair. Elle peut être recopiée, publiée sur un forum ou intégrée dans une liste revendue. Changer ses identifiants devient alors la seule solution, et tous vos appareils devront être reconfigurés.</p>
+
+<h2>Les bons réflexes pour garder la main sur son accès</h2>
+<p>Protéger son code IPTV ne demande pas de compétences techniques. Quelques habitudes suffisent.</p>
+<ol>
+<li><strong>Gardez vos identifiants dans un gestionnaire de mots de passe</strong> plutôt que dans une conversation ou une note partagée.</li>
+<li><strong>Ne publiez jamais de capture d'écran</strong> de vos réglages ou de votre URL de playlist, même pour demander de l'aide sur un forum. Masquez toujours le nom d'utilisateur et le mot de passe.</li>
+<li><strong>Supprimez la playlist des appareils que vous n'utilisez plus</strong>, surtout avant de vendre ou de donner une box ou une télévision.</li>
+<li><strong>Méfiez-vous des applications inconnues</strong> qui vous demandent vos identifiants. Privilégiez les lecteurs reconnus, téléchargés depuis les boutiques officielles.</li>
+<li><strong>Notez la date d'expiration</strong> et renouvelez avant l'échéance pour ne pas perdre votre configuration.</li>
+<li><strong>Si votre formule le permet, prenez plus de connexions</strong> plutôt que de partager un seul accès entre plusieurs foyers.</li>
+</ol>
+<h3>Le cas des applications liées à l'adresse MAC</h3>
+<p>Certains lecteurs fonctionnent autrement. Au lieu de saisir vos identifiants sur la télévision, vous associez votre playlist à l'adresse MAC de l'appareil depuis le site de l'application. Avec ce système, le code n'est plus tapé sur l'écran, ce qui évite qu'il traîne dans un menu visible de tous. Une solution comme le <a href="https://smartoneiptv.libjs.dev">lecteur SmartOne IPTV pour Smart TV</a> repose sur ce principe : la playlist est rattachée à un appareil précis et se gère à distance. Gardez quand même en tête que l'application n'est qu'un lecteur. La validité de l'abonnement et la limite de connexions restent fixées par votre fournisseur.</p>
+
+<h2>Que faire si vous pensez que votre code a fuité ?</h2>
+<p>Réagissez vite. Commencez par fermer les applications sur tous vos appareils, puis vérifiez si les coupures continuent. Si elles persistent, contactez le support de votre fournisseur et demandez de nouveaux identifiants. La plupart des services peuvent les régénérer rapidement. Mettez ensuite à jour la playlist sur vos appareils, un par un, en vérifiant que vous ne réinstallez pas l'accès sur un appareil oublié.</p>
+<p>Profitez-en pour revoir qui avait accès à votre code. Si vous l'aviez donné à quelqu'un, c'est le moment de lui expliquer pourquoi il vaut mieux qu'il prenne son propre abonnement.</p>
+
+<h2>En résumé</h2>
+<p>Votre code IPTV, c'est la clé de votre abonnement. Le serveur le contrôle en permanence pour vérifier sa validité, sa date d'expiration et le nombre de flux ouverts. Le partager entraîne presque toujours des coupures, et parfois une suspension. Traitez-le comme un mot de passe, retirez-le des appareils que vous n'utilisez plus et choisissez une formule adaptée au nombre d'écrans de votre foyer. Vous aurez moins de coupures et plus de temps pour regarder ce qui vous plaît.</p>
+  </article>
+  <footer>Published 2026-12-27</footer>
+</body>
+</html>
