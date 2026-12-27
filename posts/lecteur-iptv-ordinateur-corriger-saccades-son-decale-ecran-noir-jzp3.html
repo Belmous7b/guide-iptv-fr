@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur IPTV sur ordinateur : corriger saccades, son décalé et écran noir</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Lecteur IPTV sur ordinateur : corriger saccades, son décalé et écran noir</h1>
+    <p>Vous avez installé un lecteur IPTV sur votre PC ou votre Mac, chargé votre liste de chaînes, et pourtant le résultat déçoit : l'image se fige toutes les dix secondes, les voix arrivent après le mouvement des lèvres, ou certaines chaînes restent sur un écran noir. Avant d'accuser votre abonnement ou de changer de logiciel, sachez que la plupart de ces problèmes viennent de quelques réglages mal adaptés. Ce guide passe en revue les symptômes les plus courants et les corrections à appliquer dans les lecteurs les plus utilisés sur ordinateur : <strong>VLC</strong>, <strong>MPV</strong> et <strong>IINA</strong>.</p>
+
+<h2>Image qui saccade ou qui se fige : agir sur la mémoire tampon</h2>
+<p>Un flux IPTV arrive par paquets à travers Internet. Le lecteur garde une petite réserve de données, la mémoire tampon, pour lisser les variations du réseau. Si cette réserve est trop petite, la moindre baisse de débit provoque une coupure.</p>
+<h3>Dans VLC</h3>
+<ol>
+<li>Ouvrez <em>Outils &gt; Préférences</em> (ou <em>VLC &gt; Réglages</em> sur Mac).</li>
+<li>En bas de la fenêtre, cochez <em>Tout</em> pour afficher les réglages avancés.</li>
+<li>Allez dans <em>Entrée / Codecs</em> et repérez la valeur <strong>Mise en cache réseau (ms)</strong>.</li>
+<li>Augmentez-la progressivement, par exemple de 1000 à 3000 ms, puis relancez la chaîne.</li>
+</ol>
+<p>Le compromis est simple : plus la mise en cache est longue, plus la lecture est stable, mais plus le changement de chaîne prend de temps. Pour du sport en direct, restez raisonnable afin de ne pas accumuler trop de retard.</p>
+<h3>Dans MPV et IINA</h3>
+<p>MPV se règle via son fichier de configuration <em>mpv.conf</em>. Les options <strong>cache=yes</strong> et <strong>demuxer-max-bytes</strong> permettent d'agrandir la réserve de données. IINA, qui repose sur le moteur de MPV, propose des réglages de cache dans ses préférences, onglet <em>Réseau</em>, et accepte aussi des options MPV personnalisées dans l'onglet <em>Avancé</em>.</p>
+<p>Si les saccades persistent malgré un cache élevé, le problème est probablement en amont : connexion Wi-Fi instable, réseau saturé par d'autres appareils, ou serveur surchargé à certaines heures.</p>
+
+<h2>Processeur à bout de souffle : activer le décodage matériel</h2>
+<p>Un autre type de saccade ne vient pas du réseau mais de l'ordinateur lui-même. Décoder un flux HD ou 4K en H.265 (HEVC) demande beaucoup de calcul. Sur un portable ancien, le processeur peut ne pas suivre, ce qui se traduit par des images sautées, un ventilateur qui s'emballe et un son qui reste fluide alors que la vidéo hoquette.</p>
+<p>La solution consiste à confier ce travail à la puce graphique :</p>
+<ul>
+<li><strong>VLC</strong> : dans <em>Préférences &gt; Entrée / Codecs</em>, réglez <em>Décodage matériel accéléré</em> sur <em>Automatique</em>.</li>
+<li><strong>MPV</strong> : ajoutez la ligne <strong>hwdec=auto-safe</strong> dans <em>mpv.conf</em>.</li>
+<li><strong>IINA</strong> : vérifiez que l'option de décodage matériel est cochée dans l'onglet <em>Vidéo/Audio</em> ; sur les Mac récents, elle exploite VideoToolbox.</li>
+</ul>
+<p>Pour vérifier l'effet, ouvrez le Gestionnaire des tâches sous Windows ou le Moniteur d'activité sur macOS pendant la lecture. Une charge processeur qui baisse nettement après le changement confirme que le décodage matériel fonctionne. À l'inverse, si l'activation provoque des artefacts verts ou des écrans noirs, votre carte graphique gère mal ce codec : revenez au décodage logiciel pour ces chaînes.</p>
+
+<h2>Son décalé par rapport à l'image</h2>
+<p>Le décalage audio est particulièrement agaçant lors des journaux télévisés ou des films doublés. Il peut provenir du flux lui-même, mais aussi d'un casque Bluetooth, qui introduit une latence propre à cette technologie.</p>
+<p>Tous les bons lecteurs permettent de compenser manuellement :</p>
+<ul>
+<li><strong>VLC</strong> : les touches <strong>J</strong> et <strong>K</strong> avancent ou retardent l'audio par petits pas sous Windows. Le réglage est aussi accessible via <em>Outils &gt; Synchronisation des pistes</em>, et les raccourcis sont personnalisables dans les préférences sur Mac.</li>
+<li><strong>MPV</strong> : les raccourcis <strong>Ctrl + +</strong> et <strong>Ctrl + -</strong> ajustent le délai audio pendant la lecture.</li>
+<li><strong>IINA</strong> : le panneau de réglages rapides propose un curseur de délai audio.</li>
+</ul>
+<p>Astuce pratique : si le décalage n'apparaît qu'avec un casque sans fil, testez d'abord avec les haut-parleurs de l'ordinateur. Si tout est synchronisé, c'est bien le Bluetooth qui est en cause, et la compensation devra être appliquée uniquement quand vous l'utilisez.</p>
+
+<h2>Écran noir ou chaîne qui ne démarre pas</h2>
+<p>Une chaîne qui reste noire alors que les autres fonctionnent n'indique pas forcément une panne générale. Plusieurs causes sont possibles, et il vaut mieux procéder par élimination :</p>
+<ol>
+<li><strong>Testez la même chaîne dans un autre lecteur.</strong> Si elle fonctionne dans MPV mais pas dans VLC, le problème vient du logiciel ou de ses réglages, pas du flux.</li>
+<li><strong>Désactivez temporairement le décodage matériel.</strong> Certains pilotes graphiques produisent un écran noir avec le son en arrière-plan.</li>
+<li><strong>Mettez le lecteur à jour.</strong> Les nouvelles versions améliorent régulièrement la prise en charge des codecs et des formats de diffusion.</li>
+<li><strong>Vérifiez votre pare-feu ou votre antivirus.</strong> Une protection trop stricte peut bloquer les connexions sortantes du lecteur.</li>
+<li><strong>Rechargez la liste M3U.</strong> Les adresses des flux peuvent changer ; une liste ancienne pointe parfois vers des liens qui ne sont plus actifs.</li>
+</ol>
+<p>Si toutes ces vérifications échouent sur plusieurs chaînes, le souci se situe probablement du côté de la source. C'est là que la qualité du fournisseur fait la différence : un service sérieux maintient ses listes à jour et dispose d'un support réactif. Des <a href="https://netiptvfr.site">fournisseurs fiables comme Net IPTV FR</a> permettent justement de distinguer rapidement un problème local d'un incident côté serveur, ce qui évite de passer des heures à modifier des réglages qui n'y sont pour rien.</p>
+
+<h2>Les bons réflexes pour une lecture stable au quotidien</h2>
+<p>Une fois les problèmes ponctuels résolus, quelques habitudes limitent leur retour :</p>
+<ul>
+<li>Privilégiez un <strong>câble Ethernet</strong> plutôt que le Wi-Fi quand c'est possible, surtout pour la 4K.</li>
+<li>Fermez les téléchargements et synchronisations cloud en arrière-plan pendant le visionnage.</li>
+<li>Sur un portable, branchez le chargeur : certains modes d'économie d'énergie brident le processeur et la carte graphique.</li>
+<li>Notez vos réglages qui fonctionnent (valeur de cache, délai audio) pour les retrouver après une réinstallation.</li>
+<li>Gardez deux lecteurs installés, par exemple VLC et MPV ou IINA, afin de toujours disposer d'une solution de secours.</li>
+</ul>
+
+<p>En résumé, la grande majorité des soucis de lecture IPTV sur ordinateur se règlent sans changer d'abonnement ni de machine : un cache réseau mieux dimensionné contre les coupures, le décodage matériel contre les saccades liées au processeur, une compensation audio contre le décalage, et une démarche par élimination face aux écrans noirs. Prenez le temps de tester chaque réglage séparément : vous saurez ainsi précisément ce qui améliore votre lecture, et vous pourrez profiter de vos chaînes dans de bien meilleures conditions.</p>
+  </article>
+  <footer>Published 2026-12-27</footer>
+</body>
+</html>
