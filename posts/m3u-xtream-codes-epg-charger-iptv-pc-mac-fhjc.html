@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M3U, Xtream Codes, EPG : bien charger son IPTV sur PC et Mac</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>M3U, Xtream Codes, EPG : bien charger son IPTV sur PC et Mac</h1>
+    <p>Vous avez reçu vos accès IPTV, installé un lecteur sur votre ordinateur… et vous voilà face à une fenêtre qui réclame une « URL de playlist », un « serveur », un « fichier XMLTV ». Avant de parler d'interface ou de performances, il faut comprendre <strong>sous quelle forme votre service vous livre ses chaînes</strong>. C'est ce format qui détermine quels lecteurs vous pouvez utiliser sur PC ou Mac, et quelles fonctions (guide des programmes, catégories, replay) vous serez en mesure d'afficher.</p>
+
+<h2>Les trois briques d'un accès IPTV</h2>
+
+<p>La plupart des fournisseurs transmettent leurs accès sous une ou plusieurs des formes suivantes. Les reconnaître vous évite bien des tâtonnements.</p>
+
+<h3>La playlist M3U</h3>
+<p>C'est le format historique : un simple fichier texte (extension <em>.m3u</em> ou <em>.m3u8</em>) ou une URL qui génère ce fichier. Chaque chaîne y est décrite par une ligne d'information (nom, logo, groupe) suivie de l'adresse du flux. Son grand avantage : <strong>presque tous les lecteurs le comprennent</strong>, de VLC à Kodi en passant par IINA sur macOS.</p>
+
+<h3>Les identifiants Xtream Codes</h3>
+<p>Ici, on ne vous donne pas une liste, mais trois informations : une adresse de serveur, un nom d'utilisateur et un mot de passe. Le lecteur interroge alors le serveur via son API pour récupérer les chaînes, les films et séries à la demande, ainsi que le guide des programmes. Résultat : une bibliothèque mieux organisée, souvent plus riche qu'une playlist M3U brute. En revanche, seuls certains lecteurs gèrent ce mode de connexion.</p>
+
+<h3>Le guide EPG (XMLTV)</h3>
+<p>L'EPG, c'est la grille des programmes. Il prend généralement la forme d'une URL pointant vers un fichier XMLTV, parfois compressé. Avec Xtream Codes, il est en principe récupéré automatiquement ; avec une playlist M3U, il faut souvent le renseigner à part.</p>
+
+<h2>Quel lecteur pour quel format sur ordinateur ?</h2>
+
+<p>Plutôt que de chercher « le meilleur lecteur » dans l'absolu, partez de ce que vous avez entre les mains.</p>
+
+<ul>
+<li><strong>VLC (Windows, macOS, Linux)</strong> : ouvre une playlist M3U en quelques secondes via <em>Média &gt; Ouvrir un flux réseau</em>. Idéal pour vérifier qu'un lien fonctionne. Il n'intègre cependant ni guide des programmes ni connexion Xtream native : c'est un outil de lecture, pas une interface TV.</li>
+<li><strong>Kodi (Windows, macOS)</strong> : avec l'extension officielle <em>PVR IPTV Simple Client</em>, il accepte une playlist M3U et un fichier XMLTV, et affiche une vraie grille TV. Des extensions tierces permettent aussi d'exploiter Xtream Codes, mais vérifiez toujours leur provenance.</li>
+<li><strong>IINA (macOS)</strong> : lecteur moderne basé sur mpv, très agréable pour lire un flux ou une playlist M3U, mais sans gestion d'EPG.</li>
+<li><strong>Applications IPTV dédiées</strong> : plusieurs lecteurs disponibles sur le Microsoft Store ou le Mac App Store proposent une connexion Xtream Codes avec catégories, VOD et guide intégré. Ce sont souvent les plus proches de l'expérience d'une box TV.</li>
+</ul>
+
+<p>En résumé : <em>playlist seule</em> → VLC ou IINA pour une lecture rapide ; <em>playlist + EPG</em> → Kodi ; <em>identifiants Xtream</em> → une application IPTV dédiée ou Kodi avec l'extension adaptée.</p>
+
+<h2>Importer ses accès sans erreur : la méthode pas à pas</h2>
+
+<ol>
+<li><strong>Copiez les informations à la source.</strong> Évitez de retaper une URL à la main : un caractère oublié, un espace en fin de ligne ou un « l » confondu avec un « I » suffit à provoquer un échec.</li>
+<li><strong>Testez d'abord dans VLC.</strong> Si la playlist s'ouvre et qu'une chaîne démarre, votre lien est valide. En cas d'échec ici, inutile d'accuser votre lecteur principal : le problème vient de l'accès lui-même.</li>
+<li><strong>Pour Xtream Codes, respectez le format du serveur.</strong> Indiquez l'adresse complète avec <em>http://</em> ou <em>https://</em> et le port s'il vous a été communiqué (par exemple <em>:8080</em>), sans chemin supplémentaire à la fin.</li>
+<li><strong>Ajoutez l'EPG séparément si nécessaire.</strong> Dans Kodi, l'URL XMLTV se renseigne dans les paramètres de PVR IPTV Simple Client, onglet dédié au guide. Laissez ensuite au lecteur le temps de télécharger et d'indexer les données.</li>
+<li><strong>Redémarrez le lecteur après configuration.</strong> Beaucoup d'applications ne rechargent les listes qu'au lancement.</li>
+</ol>
+
+<h2>Les problèmes fréquents et leurs causes</h2>
+
+<h3>Le guide des programmes reste vide</h3>
+<p>Dans la majorité des cas, les identifiants de chaînes ne correspondent pas entre la playlist et le fichier XMLTV. La balise <em>tvg-id</em> de chaque chaîne doit correspondre exactement à l'identifiant utilisé dans le guide. Un décalage horaire des programmes, lui, se corrige généralement via un réglage de fuseau ou de décalage dans les options EPG du lecteur.</p>
+
+<h3>La playlist se charge, mais rien ne se lit</h3>
+<p>Vérifiez que votre abonnement est toujours actif et que vous ne dépassez pas le nombre de connexions simultanées autorisé : une session restée ouverte sur un autre appareil peut bloquer la lecture sur l'ordinateur.</p>
+
+<h3>Les logos ou catégories n'apparaissent pas</h3>
+<p>Ces informations dépendent des balises <em>tvg-logo</em> et <em>group-title</em> de la playlist. Si le fournisseur ne les renseigne pas, aucun lecteur ne pourra les inventer. Le mode Xtream Codes offre souvent une organisation plus complète sur ce point.</p>
+
+<p>Pour approfondir ces questions et découvrir d'autres tutoriels pratiques autour de l'IPTV, le blog <a href="https://franceiptv24h.site/blog">franceiptv24h.site</a> propose des guides régulièrement mis à jour, utiles pour progresser étape par étape.</p>
+
+<h2>Un bon réflexe : garder ses accès en lieu sûr</h2>
+
+<p>Vos URL de playlist et identifiants Xtream équivalent à des clés d'accès personnelles. Conservez-les dans un gestionnaire de mots de passe plutôt que dans un fichier texte sur le bureau, ne les partagez pas sur des forums d'entraide et, lorsque vous demandez de l'aide, masquez toujours votre nom d'utilisateur et votre mot de passe dans les captures d'écran.</p>
+
+<p>En définitive, choisir un lecteur IPTV sur PC ou Mac commence par une question simple : <strong>M3U, Xtream Codes ou les deux ?</strong> Une fois ce point clarifié, le reste devient logique. VLC sert de banc d'essai, Kodi transforme votre ordinateur en véritable téléviseur avec guide, et les applications dédiées tirent le meilleur des connexions Xtream. Prenez quelques minutes pour tester méthodiquement vos accès, et vous gagnerez des heures de dépannage.</p>
+  </article>
+  <footer>Published 2026-12-27</footer>
+</body>
+</html>
