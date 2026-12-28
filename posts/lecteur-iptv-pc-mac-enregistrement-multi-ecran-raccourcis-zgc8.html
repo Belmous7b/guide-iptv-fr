@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur IPTV sur PC et Mac : enregistrement, multi-écran et raccourcis</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Lecteur IPTV sur PC et Mac : enregistrement, multi-écran et raccourcis</h1>
+    <p>La plupart des gens utilisent leur lecteur IPTV sur ordinateur comme une simple télécommande : on ouvre la playlist, on choisit une chaîne et on regarde. Pourtant, un PC ou un Mac permet bien plus qu'un téléviseur. Vous pouvez enregistrer un programme, garder un match dans un coin de l'écran pendant que vous travaillez, mettre un direct en pause ou zapper sans toucher la souris. Ce guide présente ces fonctions avancées, les logiciels qui les proposent et les limites à connaître.</p>
+
+<h2>Enregistrer un programme en direct</h2>
+<p>Enregistrer un flux IPTV sur ordinateur est souvent plus simple qu'on ne le pense. Il faut toutefois bien distinguer deux approches : l'enregistrement <strong>manuel</strong>, lancé pendant que vous regardez, et l'enregistrement <strong>programmé</strong>, qui démarre tout seul à l'heure prévue grâce au guide des programmes (EPG).</p>
+
+<h3>L'enregistrement manuel avec VLC</h3>
+<p>VLC, disponible sur Windows, macOS et Linux, peut enregistrer le flux en cours de lecture. Sous Windows, activez les commandes avancées dans le menu <em>Vue</em> pour faire apparaître le bouton rouge d'enregistrement. Le raccourci <strong>Maj + R</strong> lance ou arrête aussi la capture. Le fichier est enregistré par défaut dans votre dossier Vidéos (ou Films sur Mac), et vous pouvez choisir un autre emplacement dans les préférences.</p>
+<p>Cette méthode convient pour une émission ponctuelle, mais elle exige que vous soyez devant l'écran au bon moment.</p>
+
+<h3>L'enregistrement programmé</h3>
+<p>Pour programmer un enregistrement, il faut un logiciel qui gère l'EPG et un vrai module d'enregistrement. Sous Windows, <strong>ProgDVB / ProgTV</strong> propose depuis longtemps la programmation à partir du guide. <strong>Kodi</strong>, sur PC comme sur Mac, peut le faire aussi, à condition de l'associer à un serveur PVR comme TVHeadend : l'extension IPTV Simple Client seule sert surtout à afficher les chaînes et le guide.</p>
+<p>Deux réflexes à garder :</p>
+<ul>
+<li>Vérifiez l'espace disque disponible : un enregistrement en haute définition prend vite plusieurs gigaoctets.</li>
+<li>Laissez l'ordinateur allumé, ou réglez la mise en veille pour qu'elle n'interrompe pas la capture.</li>
+</ul>
+<p>Enfin, un rappel important : n'enregistrez que pour un usage strictement privé, dans le cadre prévu par la loi de votre pays et par les conditions de votre fournisseur.</p>
+
+<h2>Regarder plusieurs chaînes en même temps</h2>
+<p>Sur un grand écran ou avec deux moniteurs, suivre deux flux à la fois est très pratique, par exemple pendant une soirée de sport avec plusieurs matchs en simultané.</p>
+
+<h3>La méthode simple : plusieurs fenêtres</h3>
+<p>Avec VLC sous Windows, il suffit en général d'ouvrir une deuxième fenêtre du logiciel et d'y lancer une autre chaîne. Si une seule fenêtre s'ouvre, décochez l'option qui n'autorise qu'une seule instance dans les préférences de l'interface. Sur Mac, VLC n'ouvre qu'une fenêtre par défaut. On contourne cette limite en lançant une nouvelle instance depuis le Terminal (<em>open -n -a VLC</em>), ou en utilisant un second lecteur en parallèle, comme IINA.</p>
+
+<h3>La limite à ne pas oublier : les connexions simultanées</h3>
+<p>Chaque flux ouvert compte comme une connexion auprès de votre fournisseur. Si votre abonnement n'autorise qu'un seul écran, la deuxième chaîne refusera de se lancer, ou coupera la première. Avant de prévoir une configuration multi-écran, vérifiez combien de connexions votre offre inclut. Pensez aussi à votre débit : deux flux HD demandent environ deux fois plus de bande passante qu'un seul.</p>
+
+<h2>Image dans l'image et fenêtre toujours au premier plan</h2>
+<p>Vous voulez garder un œil sur les infos en continu pendant que vous rédigez un document ? Deux solutions existent.</p>
+<ol>
+<li><strong>Le mode image dans l'image (PiP)</strong> : sur Mac, IINA, un lecteur gratuit basé sur mpv, gère nativement le mode PiP de macOS. La vidéo flotte dans un coin de l'écran, au-dessus de toutes les applications.</li>
+<li><strong>L'option « toujours au premier plan »</strong> : VLC la propose dans son menu Vidéo, sur Windows comme sur Mac. Réduisez la fenêtre, placez-la où vous voulez, et elle reste visible.</li>
+</ol>
+<p>Ces options sont simples, mais elles changent vraiment l'usage au quotidien sur un ordinateur de travail.</p>
+
+<h2>Pause du direct et pilotage au clavier</h2>
+<h3>Mettre le direct en pause</h3>
+<p>Le <em>timeshift</em> consiste à mettre un programme en direct en pause, puis à reprendre là où vous l'aviez laissé. Certains lecteurs le permettent en gardant le flux en mémoire tampon. Kodi le gère avec un serveur PVR adapté. VLC peut aussi mettre un flux en pause, mais selon le serveur, la reprise se fait parfois directement au moment présent. Si votre fournisseur propose le replay (catch-up), c'est souvent la façon la plus fiable de revenir en arrière.</p>
+
+<h3>Les raccourcis qui font gagner du temps</h3>
+<p>Dans VLC, quelques touches suffisent pour se passer de la souris :</p>
+<ul>
+<li><strong>N</strong> et <strong>P</strong> : chaîne suivante ou précédente dans la playlist ;</li>
+<li><strong>F</strong> : passer en plein écran ou en sortir ;</li>
+<li><strong>Espace</strong> : pause et reprise ;</li>
+<li><strong>Maj + S</strong> : faire une capture d'écran de l'image ;</li>
+<li><strong>Ctrl + flèches haut/bas</strong> (Cmd sur Mac) : régler le volume.</li>
+</ul>
+<p>Tous ces raccourcis se modifient dans les préférences, rubrique Raccourcis. IINA et mpv vont encore plus loin, avec des fichiers de configuration qui permettent d'associer presque n'importe quelle action à une touche.</p>
+
+<h2>Choisir le bon couple logiciel et service</h2>
+<p>Ces fonctions ne servent à rien si le flux de départ est instable. Un enregistrement qui se coupe ou un second écran qui se fige vient souvent du serveur, et pas du lecteur. Pour profiter vraiment du multi-écran et de l'enregistrement, mieux vaut un fournisseur qui annonce clairement le nombre de connexions simultanées, la qualité de son EPG et la disponibilité du replay. Si vous comparez les offres, un <a href="https://iptveurope.site">abonnement IPTV Europe</a> fait partie des options à évaluer, en vérifiant ces points précis pendant la période de test.</p>
+<p>Côté logiciel, voici un résumé simple :</p>
+<ul>
+<li><strong>VLC</strong> : polyvalent, idéal pour l'enregistrement manuel et les raccourcis ;</li>
+<li><strong>IINA</strong> (Mac) : le plus agréable pour l'image dans l'image ;</li>
+<li><strong>Kodi</strong> avec un serveur PVR : la solution la plus complète pour l'enregistrement programmé et le timeshift ;</li>
+<li><strong>ProgTV / ProgDVB</strong> (Windows) : pour ceux qui veulent un outil centré sur le guide des programmes et l'enregistrement.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>Un ordinateur offre à l'IPTV des possibilités qu'un téléviseur propose rarement : enregistrer, superposer les fenêtres, suivre plusieurs chaînes et tout piloter au clavier. Commencez par une seule fonction, par exemple l'enregistrement manuel dans VLC ou le mode PiP dans IINA, puis ajoutez les autres selon vos besoins. Et gardez toujours en tête les deux limites concrètes : le nombre de connexions de votre abonnement et la capacité de votre connexion internet.</p>
+  </article>
+  <footer>Published 2026-12-28</footer>
+</body>
+</html>
