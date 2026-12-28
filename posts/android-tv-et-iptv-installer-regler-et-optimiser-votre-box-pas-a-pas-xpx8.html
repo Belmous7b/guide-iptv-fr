@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android TV et IPTV : installer, régler et optimiser votre box pas à pas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Android TV et IPTV : installer, régler et optimiser votre box pas à pas</h1>
+    <p>Un téléviseur connecté, une clé HDMI ou une petite box sous Android TV : c'est souvent l'appareil qu'on choisit pour regarder l'IPTV dans le salon. La télécommande est simple à utiliser, le catalogue d'applications est très large et l'image s'affiche directement sur grand écran. Pourtant, une fois l'application installée, beaucoup d'utilisateurs gardent les réglages par défaut et se plaignent ensuite de micro-saccades, d'un son décalé ou d'un menu qui rame. Ce guide se concentre sur ce qui est propre à Android TV : le choix de l'appareil, l'installation, les réglages qui comptent et l'entretien.</p>
+
+<h2>Bien connaître son appareil Android TV avant d'installer quoi que ce soit</h2>
+<p>On regroupe sous le nom « Android TV » des appareils assez différents. Certains téléviseurs intègrent directement Android TV ou Google TV. D'autres modèles passent par une clé HDMI ou une box externe. Le système de base est le même, mais les performances varient beaucoup.</p>
+<h3>Les éléments à vérifier</h3>
+<ul>
+<li><strong>La version du système</strong> : dans <em>Paramètres &gt; Système &gt; À propos</em>. Une version récente reste compatible avec les applications à jour et reçoit encore des correctifs de sécurité.</li>
+<li><strong>La mémoire vive et le stockage</strong> : avec peu de RAM, l'appareil a du mal à faire tourner un guide des programmes chargé. Avec peu de stockage, le cache se remplit vite.</li>
+<li><strong>Les codecs pris en charge</strong> : le décodage matériel du HEVC (H.265) est quasiment indispensable pour lire des flux 4K sans surcharger le processeur.</li>
+<li><strong>La certification Google</strong> : un appareil certifié donne accès au Play Store officiel et aux mises à jour Google Play Protect. C'est rassurant pour la sécurité.</li>
+</ul>
+<p>Les téléviseurs d'entrée de gamme ont souvent un processeur modeste. Si l'interface intégrée vous paraît déjà lente, une clé ou une box externe récente apportera souvent plus de confort qu'un réglage logiciel.</p>
+
+<h2>Installer une application IPTV proprement</h2>
+<p>La méthode la plus sûre reste le <strong>Google Play Store</strong>. Plusieurs lecteurs IPTV connus y sont disponibles. Ils sont mis à jour automatiquement et vérifiés par Play Protect. Il faut savoir qu'un lecteur IPTV ne fournit aucune chaîne : c'est un outil qui lit la playlist ou les identifiants donnés par votre fournisseur.</p>
+<h3>Si l'application n'est pas sur le Play Store</h3>
+<p>Certains fournisseurs proposent leur propre application sous forme de fichier APK. Pour l'installer, on fait ce qu'on appelle du « sideloading » :</p>
+<ol>
+<li>Installez un gestionnaire de téléchargement reconnu depuis le Play Store.</li>
+<li>Dans <em>Paramètres &gt; Applications &gt; Sécurité et restrictions</em>, autorisez les sources inconnues <strong>pour ce gestionnaire uniquement</strong>, et non pour tout le système.</li>
+<li>Téléchargez l'APK uniquement depuis le site officiel du fournisseur, puis lancez l'installation.</li>
+<li>Une fois l'installation terminée, désactivez de nouveau l'autorisation.</li>
+</ol>
+<p>Méfiez-vous des APK « modifiés » proposés sur des forums ou des sites inconnus. Ils peuvent contenir des logiciels publicitaires ou malveillants, qui auront ensuite accès à votre réseau domestique.</p>
+
+<h2>Les réglages qui changent vraiment l'image et le son</h2>
+<p>C'est ici qu'on règle la plupart des problèmes de fluidité. Selon l'application, les noms des options peuvent varier, mais on retrouve presque toujours les mêmes.</p>
+<h3>Côté lecteur IPTV</h3>
+<ul>
+<li><strong>Décodeur matériel ou logiciel</strong> : le décodage matériel (souvent appelé « HW » ou « HW+ ») utilise la puce vidéo de l'appareil. Il est généralement plus fluide et chauffe moins. Si une chaîne affiche un écran noir ou des artefacts, essayez le décodeur logiciel sur cette chaîne uniquement.</li>
+<li><strong>Taille du tampon</strong> : un tampon plus grand absorbe mieux les variations du réseau, mais la chaîne met plus de temps à démarrer. Augmentez-le petit à petit si vous voyez des coupures.</li>
+<li><strong>Format du flux</strong> : certaines applications proposent de choisir entre HLS (m3u8) et MPEG-TS. Si l'un des deux saccade, essayez l'autre.</li>
+</ul>
+<h3>Côté système Android TV</h3>
+<ul>
+<li><strong>Adaptation de la fréquence d'images</strong> (« match frame rate ») : quand cette option est activée, la sortie HDMI se cale sur la cadence du programme (25, 50 ou 60 images par seconde). Les chaînes européennes diffusent généralement en 25 ou 50 i/s. Sans cette option, une sortie fixée à 60 Hz provoque de petits à-coups bien visibles sur les travellings.</li>
+<li><strong>Format audio</strong> : si le son se coupe ou se décale, passez la sortie audio en PCM au lieu du mode « passthrough » vers un ampli qui ne gère pas tous les formats.</li>
+<li><strong>Mode image du téléviseur</strong> : désactivez les traitements de mouvement trop agressifs. Ils ajoutent de la latence et peuvent créer des artefacts sur le sport.</li>
+</ul>
+
+<h2>Garder une interface rapide au fil des mois</h2>
+<p>Avec le temps, une box Android TV a tendance à ralentir. Ce n'est pas une fatalité. Quelques habitudes suffisent à la garder réactive :</p>
+<ul>
+<li><strong>Videz le cache</strong> du lecteur IPTV de temps en temps (<em>Paramètres &gt; Applications &gt; [application] &gt; Vider le cache</em>), surtout si le guide des programmes met longtemps à se charger.</li>
+<li><strong>Limitez la durée de l'EPG</strong> téléchargé : quelques jours suffisent, et l'appareil a beaucoup moins de données à traiter.</li>
+<li><strong>Désinstallez les applications inutiles</strong> et désactivez celles du constructeur dont vous ne vous servez pas. Elles occupent de la mémoire en arrière-plan.</li>
+<li><strong>Redémarrez vraiment l'appareil</strong> de temps en temps. La mise en veille ne libère pas complètement la mémoire.</li>
+<li><strong>Surveillez la chaleur</strong> : une clé HDMI coincée derrière le téléviseur peut chauffer et ralentir. Une petite rallonge HDMI permet souvent de l'éloigner de la dalle.</li>
+</ul>
+<p>Quand le réglage de l'appareil ne suffit plus, il faut aussi regarder la qualité du service. Un fournisseur qui précise les applications compatibles avec Android TV et donne des instructions claires vous fait gagner beaucoup de temps. Pour comparer, vous pouvez consulter une offre comme <a href="https://xenoniptv8k.site">xenoniptv8k.site</a> et vérifier les formats d'accès proposés et l'assistance prévue avant de choisir.</p>
+
+<h2>En résumé : une méthode simple pour un salon sans accroc</h2>
+<p>Pour profiter de l'IPTV sur Android TV, suivez ces étapes dans l'ordre : vérifiez ce que votre appareil sait faire, installez de préférence depuis le Play Store, réglez le décodage et la fréquence d'images, puis entretenez régulièrement le système. Changez <em>un seul réglage à la fois</em> et testez-le sur plusieurs chaînes. Vous saurez ainsi exactement ce qui améliore l'image. Enfin, utilisez uniquement des services autorisés à diffuser les contenus proposés.</p>
+  </article>
+  <footer>Published 2026-12-28</footer>
+</body>
+</html>
