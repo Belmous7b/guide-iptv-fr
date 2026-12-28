@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xtream, M3U ou adresse MAC : comprendre les formats de codes IPTV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Xtream, M3U ou adresse MAC : comprendre les formats de codes IPTV</h1>
+    <p>Vous venez de recevoir vos accès IPTV et le message contient une longue URL, un nom d'utilisateur, un mot de passe, et parfois une mention d'« adresse MAC ». Pas de panique. Derrière le mot « code IPTV » se cachent en réalité plusieurs <strong>formats d'accès</strong>. Ils mènent tous aux mêmes chaînes, mais pas de la même manière. Savoir les distinguer vous évite des heures d'essais ratés dans votre application.</p>
+
+<h2>Un code IPTV, c'est d'abord une clé d'identification</h2>
+<p>Quel que soit son format, un code IPTV sert à une seule chose : dire au serveur du fournisseur <em>qui vous êtes</em> et <em>à quoi vous avez droit</em>. Le serveur vérifie que l'abonnement est actif, contrôle le nombre de connexions autorisées, puis renvoie la liste des chaînes, le guide des programmes (EPG) et, selon l'offre, le catalogue de vidéos à la demande.</p>
+<p>Ce qui change d'un format à l'autre, c'est la façon dont cette identification est transmise. On rencontre principalement quatre familles :</p>
+<ul>
+<li>le <strong>lien M3U</strong> (ou playlist M3U) ;</li>
+<li>les <strong>identifiants Xtream Codes</strong> (serveur, utilisateur, mot de passe) ;</li>
+<li>l'<strong>activation par adresse MAC</strong> via un portail de type Stalker ;</li>
+<li>le <strong>code d'activation</strong> propre à une application.</li>
+</ul>
+
+<h2>Les trois formats principaux décryptés</h2>
+
+<h3>Le lien M3U : la playlist universelle</h3>
+<p>Le M3U est un simple fichier texte qui liste des flux, ligne après ligne, avec pour chacun un nom, un logo éventuel, un groupe (Sport, Cinéma, Infos…) et l'adresse du flux. Votre fournisseur vous donne généralement une URL qui génère cette liste à la volée, avec vos identifiants intégrés dans l'adresse elle-même, souvent après des paramètres comme <em>username=</em> et <em>password=</em>.</p>
+<p>Son grand atout est la <strong>compatibilité</strong> : presque tous les lecteurs savent lire un M3U, y compris VLC. Son point faible : la liste est chargée d'un bloc. Avec un catalogue volumineux, le chargement peut être lent, et le guide TV doit souvent être ajouté séparément via une URL EPG au format XMLTV.</p>
+
+<h3>Xtream Codes : l'API structurée</h3>
+<p>Le format Xtream Codes repose sur trois informations distinctes : l'<strong>URL du serveur</strong> (avec son port), le <strong>nom d'utilisateur</strong> et le <strong>mot de passe</strong>. Au lieu de télécharger une liste brute, l'application dialogue avec le serveur via une interface de programmation. Elle demande d'abord les catégories, puis les chaînes d'une catégorie, puis le guide d'une chaîne.</p>
+<p>Résultat : une navigation plus rapide, un EPG généralement récupéré automatiquement, une séparation propre entre direct, films et séries, et l'affichage de la date d'expiration de l'abonnement. C'est aujourd'hui le format privilégié par la plupart des applications modernes comme IPTV Smarters, TiviMate ou XCIPTV.</p>
+<p>Bon à savoir : un lien M3U fourni par un serveur compatible Xtream contient déjà les trois éléments. En le découpant, vous pouvez donc souvent retrouver vos identifiants Xtream.</p>
+
+<h3>L'adresse MAC : l'appareil devient la clé</h3>
+<p>Ici, pas de mot de passe à saisir. Chaque équipement réseau possède un identifiant matériel, l'adresse MAC, de la forme <em>00:1A:79:XX:XX:XX</em>. Vous communiquez cette adresse à votre fournisseur, qui l'enregistre sur son <strong>portail</strong>. Vous saisissez ensuite l'URL du portail dans votre box ou votre application, et le serveur vous reconnaît automatiquement.</p>
+<p>Ce format est historiquement lié aux boîtiers MAG et aux portails Stalker, et on le retrouve dans des applications comme Smart STB ou STB Emu. Son avantage : l'accès est lié à un appareil précis, ce qui limite le partage involontaire. Son inconvénient : changer de matériel implique de faire modifier l'adresse enregistrée.</p>
+
+<h2>Le cas particulier des codes d'activation d'application</h2>
+<p>Certaines applications pour Smart TV, notamment sur Samsung et LG, fonctionnent autrement. L'application affiche sa propre adresse MAC ou un identifiant d'appareil, et vous devez vous rendre sur le site de l'éditeur pour y associer votre playlist M3U ou vos identifiants Xtream. Parfois, l'application elle-même demande une licence payante, indépendante de votre abonnement IPTV.</p>
+<p>Il faut donc bien distinguer deux choses :</p>
+<ol>
+<li><strong>l'abonnement IPTV</strong>, qui donne accès aux contenus ;</li>
+<li><strong>la licence du lecteur</strong>, qui donne simplement le droit d'utiliser le logiciel.</li>
+</ol>
+<p>Confondre les deux est l'une des sources de malentendus les plus fréquentes : un lecteur activé n'affiche rien tant qu'aucune source ne lui a été fournie.</p>
+
+<h2>Quel format choisir selon votre équipement ?</h2>
+<p>Si votre fournisseur propose plusieurs formats, voici une logique simple pour trancher :</p>
+<ul>
+<li><strong>Box Android, Fire TV, smartphone</strong> : privilégiez Xtream Codes pour sa rapidité et son EPG intégré.</li>
+<li><strong>Ordinateur avec VLC ou lecteur basique</strong> : le lien M3U reste la solution la plus directe.</li>
+<li><strong>Boîtier MAG ou application d'émulation STB</strong> : l'activation par adresse MAC est quasiment incontournable.</li>
+<li><strong>Smart TV Samsung ou LG</strong> : vérifiez d'abord ce que l'application installée accepte, puis renseignez le format correspondant sur le site de l'éditeur.</li>
+</ul>
+<p>Un fournisseur sérieux livre idéalement vos accès sous plusieurs formes et explique clairement lequel utiliser sur quel appareil. C'est un bon critère de confiance : une offre comme celle d'<a href="https://iptvpremuim.libjs.dev">IPTV Premium avec accès M3U et Xtream</a> permet de passer d'un lecteur à l'autre sans redemander de nouveaux identifiants, ce qui simplifie la vie lorsqu'on équipe plusieurs écrans.</p>
+<p>Dernier conseil pratique : <strong>conservez vos accès dans un endroit sûr</strong> et évitez de les diffuser. Un lien M3U contient votre mot de passe en clair, et le partager revient à partager votre compte.</p>
+
+<h2>En résumé</h2>
+<p>Un « code IPTV » n'est pas un objet unique, mais une famille de méthodes d'identification. Le M3U mise sur l'universalité, Xtream Codes sur l'ergonomie et la rapidité, l'adresse MAC sur le lien avec un appareil précis, tandis que les codes d'activation concernent surtout le lecteur lui-même. En identifiant le format attendu par votre application avant de saisir quoi que ce soit, vous gagnez du temps et vous évitez la plupart des erreurs de configuration. Et pensez toujours à vérifier que les contenus proposés par votre fournisseur sont diffusés dans un cadre légal.</p>
+  </article>
+  <footer>Published 2026-12-28</footer>
+</body>
+</html>
