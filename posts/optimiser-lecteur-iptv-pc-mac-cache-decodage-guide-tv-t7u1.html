@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimiser son lecteur IPTV sur PC et Mac : cache, décodage et guide TV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Optimiser son lecteur IPTV sur PC et Mac : cache, décodage et guide TV</h1>
+    <p>Installer un lecteur IPTV sur son ordinateur ne prend que quelques minutes. Le faire bien fonctionner prend un peu plus de temps. Une image qui saccade, un son décalé, un ventilateur qui tourne à fond ou un guide des programmes vide viennent rarement du lecteur lui-même. Le plus souvent, c'est un réglage resté par défaut. Ce guide ne compare pas les logiciels : il explique comment régler ceux que vous utilisez déjà, sous Windows comme sous macOS.</p>
+
+<h2>Comprendre ce que fait vraiment un lecteur IPTV</h2>
+<p>Pour lire une chaîne IPTV, un lecteur enchaîne trois opérations. Il <strong>reçoit</strong> le flux depuis le serveur, il le met en <strong>mémoire tampon</strong> pour absorber les variations du réseau, puis il le <strong>décode</strong> pour afficher l'image et le son. Chacune de ces étapes a ses propres réglages, et un problème à l'une d'elles se voit à l'écran.</p>
+<ul>
+<li><strong>Coupures régulières ou chargement sans fin</strong> : la mémoire tampon est souvent trop petite pour votre connexion.</li>
+<li><strong>Image saccadée alors que le réseau tient</strong> : le décodage est probablement fait par le processeur au lieu de la carte graphique.</li>
+<li><strong>Grille des programmes vide</strong> : le lecteur n'a pas reçu de source EPG, ou ne sait pas la lire.</li>
+</ul>
+<p>Il suffit souvent de savoir à quelle étape se situe le problème pour le régler en quelques clics.</p>
+
+<h2>La mémoire tampon : le réglage qui évite le plus de coupures</h2>
+<p>La plupart des lecteurs gardent par défaut une mémoire tampon courte, pour que la lecture démarre vite. Sur une connexion stable, ça suffit. Mais avec un Wi-Fi chargé ou un serveur à l'autre bout de l'Europe, le moindre ralentissement vide le tampon et l'image se fige.</p>
+<h3>Sur VLC</h3>
+<p>Ouvrez <em>Outils &gt; Préférences</em>, cochez <em>Tout</em> en bas à gauche pour voir les réglages avancés, puis allez dans <em>Entrée / Codecs</em>. Le champ <strong>Mise en cache réseau (ms)</strong> fixe la durée de vidéo gardée d'avance. Augmentez cette valeur petit à petit, par exemple jusqu'à deux ou trois secondes, et testez à chaque fois. Sur Mac, le chemin est le même via <em>VLC &gt; Réglages</em> puis <em>Afficher tout</em>.</p>
+<h3>Sur MPV et IINA</h3>
+<p>MPV se règle avec un fichier texte, <code>mpv.conf</code>. Les options <code>cache=yes</code> et <code>demuxer-max-bytes</code> permettent de garder une réserve plus grande. IINA, le lecteur pour macOS qui utilise le moteur de MPV, propose ces réglages dans son onglet <em>Réseau</em> et accepte aussi des options MPV dans ses préférences avancées.</p>
+<p>Gardez une chose en tête : plus le tampon est grand, plus le changement de chaîne est lent. Il faut trouver un équilibre entre stabilité et réactivité, et il dépend de votre connexion.</p>
+
+<h2>Le décodage matériel : soulager le processeur</h2>
+<p>Les flux HD et 4K sont souvent compressés en H.264 ou en HEVC (H.265). Les décoder avec le seul processeur demande beaucoup de calcul, surtout pour le HEVC sur un portable un peu ancien. La carte graphique, elle, a des circuits faits pour ça. Activer le <strong>décodage matériel</strong> rend généralement la lecture plus fluide, fait moins chauffer la machine et économise la batterie.</p>
+<ol>
+<li><strong>VLC</strong> : dans <em>Préférences &gt; Entrée / Codecs</em>, réglez <em>Décodage accéléré matériel</em> sur <em>Automatique</em>. Si vous voyez des artefacts verts ou un écran noir, essayez une option précise (DirectX/D3D11 sous Windows, VideoToolbox sous macOS).</li>
+<li><strong>MPV</strong> : ajoutez <code>hwdec=auto-safe</code> dans <code>mpv.conf</code>. Cette valeur ne garde que les méthodes jugées fiables.</li>
+<li><strong>IINA</strong> : l'option <em>Utiliser le décodage matériel</em> est dans l'onglet <em>Vidéo/Audio</em>. Elle est en général déjà activée.</li>
+<li><strong>Kodi</strong> : dans <em>Paramètres &gt; Lecteur &gt; Vidéos</em>, passez le niveau d'affichage en mode avancé pour voir les options d'accélération (DXVA2 sous Windows, VideoToolbox sous macOS).</li>
+</ol>
+<p>Pensez aussi à <strong>mettre à jour les pilotes graphiques</strong> sous Windows. Un pilote trop vieux peut empêcher le décodage matériel de fonctionner, même si l'option est activée.</p>
+
+<h2>Guide TV et organisation : passer du lecteur vidéo au vrai téléviseur</h2>
+<p>VLC lit très bien une liste M3U, mais il reste un lecteur vidéo généraliste : son affichage du guide des programmes est limité. Si vous voulez une grille complète et un zapping confortable, il vaut mieux utiliser un logiciel pensé pour la télévision.</p>
+<h3>Kodi et l'extension PVR IPTV Simple Client</h3>
+<p>Kodi existe gratuitement pour Windows et macOS. Son extension <em>PVR IPTV Simple Client</em> accepte une liste M3U <strong>et</strong> une adresse de guide au format XMLTV. Une fois les deux renseignées, vous avez une grille des programmes, des groupes de chaînes et une navigation à la télécommande ou au clavier. Si le guide reste vide, vérifiez que les identifiants des chaînes (<code>tvg-id</code>) dans la liste M3U correspondent à ceux du fichier XMLTV : c'est la cause la plus fréquente.</p>
+<h3>Les applications compatibles Xtream</h3>
+<p>Beaucoup d'applications de bureau acceptent une connexion Xtream Codes (serveur, identifiant, mot de passe). Elles récupèrent alors toutes seules les chaînes, le guide et la vidéo à la demande. Avant d'installer l'une d'elles, vérifiez qu'elle vient d'un éditeur identifiable, qu'elle est encore mise à jour et qu'elle ne demande pas d'autorisations sans rapport avec la lecture vidéo.</p>
+<p>Côté contenu, la qualité du flux dépend surtout du fournisseur. Un lecteur bien réglé ne rattrapera pas un serveur saturé. Si vous cherchez des conseils pour bien choisir votre source, les guides publiés autour du <a href="https://iptvpremuim.libjs.dev/blog">IPTV Premium streaming service</a> donnent des pistes concrètes sur la stabilité et la compatibilité des abonnements.</p>
+
+<h2>Petite routine de vérification avant de crier à la panne</h2>
+<p>Quand quelque chose ne va pas, suivez cet ordre pour gagner du temps :</p>
+<ul>
+<li>Testez la même chaîne dans un <strong>deuxième lecteur</strong>. Si le problème est le même partout, il vient du flux ou du réseau, pas du logiciel.</li>
+<li>Branchez l'ordinateur en <strong>Ethernet</strong>, même pour un essai, pour savoir si le Wi-Fi est en cause.</li>
+<li>Ouvrez le <strong>Gestionnaire des tâches</strong> (Windows) ou le <strong>Moniteur d'activité</strong> (macOS) pendant la lecture. Si le processeur tourne à plein, le décodage matériel ne marche pas.</li>
+<li>Dans VLC, <em>Outils &gt; Informations sur le média</em> montre le codec et la résolution réelle du flux. Utile pour savoir ce que vous recevez vraiment.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>Le choix du lecteur compte moins que ses réglages. Une mémoire tampon adaptée à votre connexion, un décodage matériel qui fonctionne et un guide TV bien relié aux chaînes changent beaucoup le confort de l'IPTV sur ordinateur. Faites un réglage à la fois et testez chaque changement : vous saurez ainsi précisément ce qui améliore la lecture sur votre machine.</p>
+  </article>
+  <footer>Published 2026-12-31</footer>
+</body>
+</html>
