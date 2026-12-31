@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPN pour l'IPTV : protocole, serveur et split tunneling bien réglés</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>VPN pour l'IPTV : protocole, serveur et split tunneling bien réglés</h1>
+    <p>Activer un VPN, lancer sa liste de chaînes et voir l'image saccader toutes les dix secondes : beaucoup d'utilisateurs IPTV ont vécu ça. Ce n'est presque jamais le VPN en lui-même qui pose problème, mais sa configuration. Protocole mal choisi, serveur trop éloigné, tout le trafic de la maison qui passe par le tunnel… Chaque détail compte. Ce guide laisse de côté la question « faut-il un VPN ? » pour se concentrer sur une autre : <strong>comment le configurer pour qu'il gêne le moins possible le streaming</strong>.</p>
+
+<h2>Pourquoi un VPN peut ralentir un flux IPTV</h2>
+<p>Un VPN chiffre vos données et les fait passer par un serveur intermédiaire avant qu'elles n'atteignent le serveur IPTV. Ce détour a trois effets :</p>
+<ul>
+<li><strong>Le chiffrement</strong> demande de la puissance de calcul. Sur un PC récent, ça ne se voit pas. Sur une clé de streaming d'entrée de gamme ou un vieux boîtier Android, le processeur peut devenir le point faible.</li>
+<li><strong>La distance</strong> ajoute de la latence. Plus le serveur VPN est loin de vous et du serveur IPTV, plus les paquets mettent de temps à arriver.</li>
+<li><strong>La charge du serveur VPN</strong> : un serveur saturé aux heures de pointe limite le débit disponible pour chaque utilisateur.</li>
+</ul>
+<p>Un flux en direct supporte mal ces variations, parce que le lecteur n'a qu'une petite mémoire tampon. Une baisse de débit, même brève, se transforme vite en mise en mémoire tampon visible à l'écran.</p>
+
+<h2>Choisir le bon protocole VPN</h2>
+<p>La plupart des applications VPN proposent plusieurs protocoles. Ce choix a souvent plus d'impact sur la fluidité que le fournisseur lui-même.</p>
+<h3>WireGuard : le choix par défaut pour le streaming</h3>
+<p>WireGuard est un protocole moderne, léger et rapide. Son code est compact et il consomme peu de ressources, donc il convient particulièrement aux appareils modestes comme les Fire TV Stick ou les boîtiers Android TV. Certains fournisseurs le proposent sous leur propre nom (NordLynx chez NordVPN, par exemple), mais le principe reste le même.</p>
+<h3>OpenVPN : fiable mais plus lourd</h3>
+<p>OpenVPN existe depuis longtemps et il a fait ses preuves. Il demande toutefois plus de calcul. En <em>UDP</em>, il reste correct pour le streaming. En <em>TCP</em>, il est généralement plus lent, mais il peut passer sur des réseaux restrictifs où l'UDP est bloqué.</p>
+<h3>IKEv2 : intéressant sur mobile</h3>
+<p>IKEv2 se reconnecte rapidement quand vous passez du Wi-Fi à la 4G ou à la 5G, ce qui le rend pratique sur smartphone. Sur un téléviseur fixe, WireGuard reste en général préférable.</p>
+<p><strong>Notre conseil :</strong> commencez par WireGuard. Ne passez à OpenVPN UDP que si la connexion échoue ou devient instable.</p>
+
+<h2>Bien choisir son serveur VPN</h2>
+<p>Le réflexe courant consiste à prendre le serveur proposé automatiquement. Ce n'est pas toujours le meilleur choix pour l'IPTV.</p>
+<ol>
+<li><strong>Privilégiez la proximité.</strong> Un serveur dans votre pays, ou dans un pays voisin, limite la latence. Il n'y a aucune raison de se connecter à l'autre bout du monde quand on regarde depuis chez soi.</li>
+<li><strong>Testez plusieurs serveurs d'une même ville.</strong> Leur charge varie. Si un serveur parisien saccade le soir, un autre serveur parisien du même fournisseur peut fonctionner parfaitement.</li>
+<li><strong>Mesurez avant de regarder.</strong> Faites un test de débit avec le VPN activé. Comptez plusieurs mégabits par seconde de marge au-dessus de ce que demande la qualité choisie, surtout en 4K.</li>
+<li><strong>Notez les serveurs qui marchent.</strong> La plupart des applications permettent d'ajouter des favoris. Vous gagnerez du temps les soirs de match.</li>
+</ol>
+
+<h2>Split tunneling et VPN sur routeur : deux approches opposées</h2>
+<h3>Le split tunneling pour ne protéger que ce qui compte</h3>
+<p>Le <strong>split tunneling</strong> (tunnel fractionné) permet de choisir quelles applications passent par le VPN. Vous pouvez par exemple y faire passer uniquement votre lecteur IPTV et laisser les mises à jour système, YouTube ou les applications des chaînes officielles sur la connexion normale. Résultat : moins de trafic dans le tunnel, donc plus de débit pour le flux qui vous intéresse.</p>
+<p>Cette option existe dans la plupart des applications VPN sur Android, Android TV et Windows. Elle est plus rare, ou plus limitée, sur iOS et macOS.</p>
+<h3>Le VPN sur routeur pour les appareils sans application</h3>
+<p>Certains téléviseurs connectés ou boîtiers ne permettent pas d'installer d'application VPN. Dans ce cas, on peut configurer le VPN directement sur un routeur compatible : tous les appareils connectés en profitent automatiquement.</p>
+<p>Mais il y a un revers : <em>tout</em> le trafic du foyer passe par le tunnel, et le processeur du routeur fait tout le chiffrement. Sur un routeur d'entrée de gamme, le débit peut chuter nettement. Si vous choisissez cette solution, prenez un modèle qui prend en charge WireGuard et qui dispose d'un processeur correct.</p>
+
+<h2>Les réglages complémentaires qui font la différence</h2>
+<p>Une fois le protocole et le serveur choisis, quelques ajustements améliorent encore la stabilité :</p>
+<ul>
+<li><strong>Kill switch :</strong> il coupe Internet si le VPN se déconnecte. C'est utile pour la confidentialité, mais il peut couper brutalement un flux. Activez-le en connaissance de cause.</li>
+<li><strong>Connexion automatique au démarrage :</strong> pratique sur un boîtier TV, pour ne pas avoir à relancer l'application à chaque allumage.</li>
+<li><strong>Câble Ethernet :</strong> avec un VPN, toute perte liée au Wi-Fi s'ajoute au coût du chiffrement. Une connexion filaire supprime une source d'instabilité.</li>
+<li><strong>Mémoire tampon du lecteur :</strong> dans des applications comme TiviMate ou IPTV Smarters, augmenter légèrement la taille du tampon aide à absorber les petites variations de débit.</li>
+<li><strong>DNS :</strong> vérifiez que l'application VPN utilise ses propres serveurs DNS pour éviter les fuites et les résolutions lentes.</li>
+</ul>
+<p>Pour aller plus loin sur l'optimisation de vos lecteurs et de votre installation, les guides pratiques du blog <a href="https://kingiptvfr.site/blog">King IPTV FR</a> détaillent appareil par appareil les réglages utiles au quotidien.</p>
+
+<h2>Ce qu'un VPN ne fera pas</h2>
+<p>Gardons les pieds sur terre. Un VPN protège la confidentialité de votre connexion et peut éviter le bridage de certains fournisseurs d'accès. En revanche, il ne rend pas légal un contenu diffusé sans les droits nécessaires, et il ne compense pas un service IPTV dont les serveurs sont eux-mêmes surchargés. Si les coupures continuent VPN désactivé, le problème vient d'ailleurs : la source du flux, le réseau local ou l'appareil.</p>
+
+<h2>En résumé</h2>
+<p>Un VPN bien réglé se fait presque oublier pendant un match ou un film. Pour y arriver : <strong>WireGuard comme protocole</strong>, un <strong>serveur proche et peu chargé</strong>, le <strong>split tunneling</strong> quand l'appareil le permet, et une connexion aussi stable que possible. Prenez quelques minutes pour tester ces réglages une fois au calme. Vous éviterez de les chercher en urgence au moment du coup d'envoi.</p>
+  </article>
+  <footer>Published 2026-12-31</footer>
+</body>
+</html>
