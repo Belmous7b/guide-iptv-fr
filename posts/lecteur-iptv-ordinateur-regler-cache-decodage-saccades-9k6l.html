@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur IPTV sur ordinateur : régler cache et décodage contre les saccades</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Lecteur IPTV sur ordinateur : régler cache et décodage contre les saccades</h1>
+    <p>Vous avez installé un bon lecteur IPTV sur votre PC ou votre Mac, chargé votre playlist, et pourtant l'image saccade, se fige quelques secondes ou laisse le son partir en avance. Dans bien des cas, le logiciel n'y est pour rien : ce sont ses <strong>réglages par défaut</strong> qui ne conviennent pas à votre connexion ou à votre machine. Ce guide ne compare pas les lecteurs entre eux. Il explique comment régler ceux que vous utilisez déjà (VLC, MPV, IINA ou Kodi) pour obtenir une lecture vraiment stable.</p>
+
+<h2>Repérer d'où vient le problème avant de toucher aux réglages</h2>
+<p>Une saccade n'a pas toujours la même cause. Avant d'ouvrir les préférences, faites un rapide diagnostic :</p>
+<ul>
+<li><strong>L'image se fige puis reprend, avec parfois une roue de chargement</strong> : le flux arrive trop lentement ou de façon irrégulière. Regardez du côté de la mémoire tampon et du réseau.</li>
+<li><strong>L'image avance par à-coups alors que le son reste fluide</strong> : l'ordinateur a du mal à décoder la vidéo. C'est le décodage matériel qu'il faut vérifier.</li>
+<li><strong>Le son et l'image se décalent peu à peu</strong> : il s'agit souvent d'un problème de synchronisation ou d'un processeur saturé.</li>
+<li><strong>Le souci ne touche que certaines chaînes</strong> : le flux lui-même est probablement en cause, et aucun réglage local ne le réglera complètement.</li>
+</ul>
+<p>Un réflexe utile : ouvrez le Gestionnaire des tâches sous Windows, ou le Moniteur d'activité sous macOS, pendant la lecture. Si le processeur est au maximum sur une chaîne HD, la piste du décodage est la bonne.</p>
+
+<h2>La mémoire tampon : le réglage qui change le plus de choses</h2>
+<p>Le lecteur met de côté quelques secondes de vidéo avant de les afficher. Cette réserve, qu'on appelle le cache ou le tampon, absorbe les petites variations de débit. Si elle est trop courte, la moindre baisse de connexion fait geler l'image.</p>
+<h3>Dans VLC</h3>
+<ol>
+<li>Ouvrez <em>Outils &gt; Préférences</em> (ou <em>VLC &gt; Réglages</em> sur Mac).</li>
+<li>En bas à gauche, cochez <strong>Tout</strong> pour afficher les paramètres avancés.</li>
+<li>Allez dans <em>Entrée / Codecs</em> et trouvez la ligne <strong>Cache réseau (ms)</strong>.</li>
+<li>Augmentez la valeur par paliers, par exemple de 1000 à 3000 ms, puis testez.</li>
+</ol>
+<p>Le revers est simple : plus le tampon est long, plus le changement de chaîne prend du temps et plus vous êtes en léger retard sur le direct. Pour un match en direct, cherchez le bon compromis.</p>
+<h3>Dans MPV et IINA</h3>
+<p>MPV se règle avec un fichier texte, <em>mpv.conf</em>. Les options <code>cache=yes</code> et <code>demuxer-max-bytes</code> permettent d'agrandir la réserve de données. IINA, construit sur MPV pour macOS, propose les mêmes réglages dans ses préférences, à l'onglet <em>Réseau</em>, avec en plus une option avancée qui accepte directement les paramètres MPV.</p>
+<h3>Dans Kodi</h3>
+<p>Avec l'extension <em>PVR IPTV Simple Client</em>, le tampon se règle surtout dans les paramètres de lecture et, pour les réglages fins, dans le fichier <em>advancedsettings.xml</em>. Allez-y prudemment : une valeur trop élevée peut consommer beaucoup de mémoire vive.</p>
+
+<h2>Le décodage matériel : soulager le processeur</h2>
+<p>Décoder un flux H.264 ou HEVC demande beaucoup de calcul. La carte graphique, même intégrée, possède des circuits faits pour ce travail. Si le lecteur ne s'en sert pas, le processeur fait tout seul, chauffe, et l'image saccade.</p>
+<ul>
+<li><strong>VLC</strong> : dans <em>Entrée / Codecs</em>, réglez <em>Décodage matériel accéléré</em> sur Automatique. Sous Windows, VLC utilise Direct3D11 ou DXVA2. Sur Mac, il passe par VideoToolbox.</li>
+<li><strong>MPV</strong> : ajoutez <code>hwdec=auto-safe</code> dans <em>mpv.conf</em>.</li>
+<li><strong>IINA</strong> : l'option de décodage matériel se trouve dans l'onglet <em>Vidéo/Audio</em> et elle est en général activée par défaut.</li>
+<li><strong>Kodi</strong> : dans <em>Paramètres &gt; Lecteur &gt; Vidéos</em>, vérifiez que l'accélération matérielle est autorisée (le niveau de réglage doit être sur Avancé ou Expert pour voir l'option).</li>
+</ul>
+<p>Attention, l'effet n'est pas toujours positif. Sur certains vieux pilotes graphiques, le décodage matériel provoque des artefacts verts ou un écran noir. Dans ce cas, mettez d'abord à jour le pilote, puis essayez une autre méthode d'accélération. Désactiver complètement l'option ne doit être qu'un dernier recours.</p>
+
+<h2>Réseau et environnement : les causes qu'on oublie</h2>
+<p>Même parfaitement réglé, un lecteur ne peut pas compenser une connexion instable. Quelques vérifications simples font souvent plus que tous les paramètres avancés.</p>
+<p><strong>Passez au câble Ethernet si vous le pouvez.</strong> Le Wi-Fi subit les murs, les appareils voisins et les autres réseaux. Un câble supprime la plupart des micro-coupures. Si ce n'est pas possible, rapprochez-vous de la box ou utilisez la bande 5 GHz.</p>
+<p><strong>Fermez ce qui consomme de la bande passante en arrière-plan.</strong> Synchronisation cloud, mises à jour système, téléchargements : tout cela entre en concurrence avec votre flux.</p>
+<p><strong>Méfiez-vous du VPN mal choisi.</strong> Un serveur éloigné ou surchargé ajoute de la latence et réduit le débit. Si les coupures disparaissent quand vous le désactivez, changez de serveur.</p>
+<p><strong>Vérifiez la qualité du flux à la source.</strong> Quand une chaîne précise coupe sur tous vos appareils, le problème vient du fournisseur. C'est pour cela qu'il vaut mieux choisir un service connu pour la stabilité de ses serveurs. Par exemple, <a href="https://streamflixiptv.site">StreamFlix IPTV</a> fournit des listes compatibles avec les lecteurs cités ici, ce qui vous permet de tester tranquillement vos réglages sur une base fiable.</p>
+<h3>Une méthode de test simple</h3>
+<ol>
+<li>Choisissez deux ou trois chaînes de référence, dont une en HD et une avec beaucoup de mouvement, comme du sport.</li>
+<li>Ne changez qu'un seul réglage à la fois.</li>
+<li>Regardez chaque chaîne pendant au moins dix minutes avant de juger.</li>
+<li>Notez ce qui marche, pour pouvoir revenir en arrière si besoin.</li>
+</ol>
+
+<h2>En résumé : un lecteur bien réglé vaut mieux qu'un nouveau lecteur</h2>
+<p>Avant de désinstaller votre logiciel pour en essayer un autre, prenez dix minutes pour l'ajuster. Allongez le tampon si l'image gèle, activez le décodage matériel si le processeur souffre, et sécurisez votre connexion si les coupures sont aléatoires. Dans la plupart des cas, ces trois leviers suffisent pour regarder l'IPTV sans à-coups sur votre PC ou votre Mac. Et si une chaîne pose encore problème après tout cela, vous saurez au moins que la cause n'est pas de votre côté.</p>
+  </article>
+  <footer>Published 2026-12-31</footer>
+</body>
+</html>
