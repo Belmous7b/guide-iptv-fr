@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaîne IPTV étiquetée 4K : comment vérifier sa vraie résolution</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>Chaîne IPTV étiquetée 4K : comment vérifier sa vraie résolution</h1>
+    <p>« 4K », « UHD », « FHD », « HEVC »... Dans une liste de chaînes IPTV, les étiquettes de qualité sont partout. Pourtant, elles sont souvent écrites à la main par la personne qui a monté la liste, et rien ne prouve que le flux reçu y correspond. Pas besoin de se fier à son œil ou à ces libellés : la plupart des lecteurs affichent les caractéristiques techniques réelles du flux. Voici comment les trouver, les lire sans vous tromper et en tirer des conclusions utiles.</p>
+
+<h2>Pourquoi l'étiquette d'une chaîne ne suffit pas</h2>
+<p>Dans une playlist M3U ou une liste Xtream, le nom d'une chaîne n'est que du texte. Ajouter « 4K » à la fin ne change rien au flux vidéo derrière. On voit donc régulièrement des chaînes marquées UHD qui diffusent en réalité du 1080p, ou des versions « HD » qui sont en fait du 720p.</p>
+<p>Ce n'est pas toujours malhonnête. Une chaîne peut diffuser certains programmes en 4K natif et le reste en Full HD mis à l'échelle. Une source peut aussi changer sans que le nom soit mis à jour. Le seul moyen d'avoir une réponse fiable, c'est de lire les métadonnées du flux pendant la lecture.</p>
+
+<h2>Où trouver les infos techniques du flux</h2>
+<p>Presque tous les lecteurs sérieux ont un panneau d'informations. Son emplacement change selon le logiciel :</p>
+<ul>
+<li><strong>VLC (ordinateur)</strong> : menu <em>Outils &gt; Informations sur les codecs</em>, ou raccourci Ctrl+J sous Windows. L'onglet « Codec » indique la résolution, le codec vidéo et la fréquence d'images. L'onglet « Statistiques » montre le débit d'entrée en temps réel.</li>
+<li><strong>mpv</strong> : la combinaison Maj+I affiche une superposition de statistiques très détaillée, avec la résolution de la source et celle de la sortie.</li>
+<li><strong>Kodi</strong> : pendant la lecture, la touche O du clavier (ou l'option équivalente dans le menu du lecteur) ouvre les infos de traitement : résolution, codec, décodage matériel ou logiciel.</li>
+<li><strong>Applications IPTV sur TV et box</strong> : cherchez un bouton « Infos », un appui long sur OK ou une option « Infos du flux » dans le menu de lecture. Beaucoup d'applications indiquent au moins la résolution et le codec ; certaines ne montrent rien, et il faut alors passer par un autre lecteur pour vérifier.</li>
+</ul>
+
+<h3>Le piège du bouton « Info » de la télévision</h3>
+<p>C'est l'erreur la plus courante. Si vous appuyez sur le bouton d'information de la télécommande du <em>téléviseur</em>, il affiche le signal qui arrive sur l'entrée HDMI, pas la résolution de la chaîne. Or une box Android TV ou un Fire TV Stick réglé en 2160p envoie toujours un signal 4K à l'écran, même si la chaîne est en SD. La box agrandit simplement l'image avant de l'envoyer. Votre téléviseur affichera donc « 3840x2160 » pour un flux en 720x576. Pour savoir ce que vaut vraiment la chaîne, il faut lire les infos dans le lecteur IPTV, pas sur l'écran.</p>
+
+<h2>Lire les chiffres sans se tromper</h2>
+<p>Une fois le panneau ouvert, quelques valeurs suffisent pour savoir à quoi vous avez affaire.</p>
+<h3>La résolution</h3>
+<ul>
+<li><strong>720x576</strong> ou <strong>720x480</strong> : définition standard (SD), héritée des formats PAL et NTSC.</li>
+<li><strong>1280x720</strong> : HD, souvent notée 720p.</li>
+<li><strong>1920x1080</strong> : Full HD (1080p ou 1080i).</li>
+<li><strong>3840x2160</strong> : 4K UHD, la définition des téléviseurs 4K grand public.</li>
+</ul>
+<p>Vous verrez parfois des valeurs intermédiaires, comme 1440x1080 ou 960x720. Il s'agit en général de formats à pixels non carrés ou de flux réduits pour économiser de la bande passante, que le lecteur étire ensuite à l'affichage. Une chaîne en 1440x1080 n'est pas un vrai Full HD, même si elle en a l'air de loin.</p>
+<h3>Balayage entrelacé ou progressif</h3>
+<p>Un « i » (1080i) signifie que l'image est entrelacée : elle est transmise en deux demi-trames. C'est courant sur les chaînes issues de la diffusion classique. Votre lecteur doit alors la désentrelacer. S'il le fait mal, des stries apparaissent sur les mouvements rapides. Si vous les voyez, activez le désentrelacement dans les réglages vidéo du lecteur.</p>
+<h3>La fréquence d'images</h3>
+<p>En Europe, on trouve surtout 25 ou 50 images par seconde. Pour le sport, un flux à 50 images par seconde reste nettement plus fluide qu'un flux à 25, même à résolution égale. Un 720p à 50 images par seconde est parfois plus agréable pour un match qu'un 1080p à 25.</p>
+<h3>Le codec</h3>
+<p>H.264 (AVC) est le plus répandu. H.265 (HEVC) compresse plus efficacement et sert souvent pour la 4K, mais il demande un appareil capable de le décoder en matériel. Si le panneau indique un décodage logiciel sur un flux HEVC 4K, les saccades ne viennent probablement pas de la connexion : c'est votre appareil qui n'arrive pas à suivre.</p>
+
+<h2>Mener une vérification complète en quelques minutes</h2>
+<p>Pour juger une liste de chaînes de façon méthodique, suivez cet ordre :</p>
+<ol>
+<li>Choisissez trois ou quatre chaînes représentatives : une marquée SD, une HD, une FHD et une 4K si la liste en contient.</li>
+<li>Lancez chacune d'elles et notez la résolution, le codec et la fréquence d'images affichés par le lecteur.</li>
+<li>Comparez avec l'étiquette. Un écart sur une chaîne isolée n'a rien d'alarmant ; un écart systématique sur toutes les versions « 4K » en dit long.</li>
+<li>Regardez le débit en direct pendant une minute. S'il varie beaucoup ou tombe souvent à zéro, la qualité affichée ne tiendra pas sur la durée.</li>
+<li>Refaites le test le soir, aux heures de forte affluence, pour voir si le flux reste stable.</li>
+</ol>
+<p>Cette méthode marche aussi pour comparer des fournisseurs. Plutôt que de se fier aux promesses commerciales, on compare des chiffres concrets. Des services sérieux comme <a href="https://abonnementiptvsmarterspr.tvip.dpdns.org">Abonnement IPTV Smarters Pro (dpdns)</a> doivent pouvoir passer ce genre de contrôle sans difficulté : leurs étiquettes doivent correspondre à ce que le lecteur indique vraiment.</p>
+
+<h3>Et si votre appareil limite la résolution ?</h3>
+<p>Avant d'accuser le flux, vérifiez votre propre matériel. Certaines applications proposent un réglage de qualité maximale, parfois réglé par défaut sur un plafond bas pour économiser les données. Certains appareils d'entrée de gamme ne décodent pas la 4K ou le HEVC. Enfin, un câble HDMI ancien peut empêcher la box de sortir en 2160p. Dans ce cas, le panneau d'infos du lecteur indiquera bien 3840x2160 pour la source, mais la sortie sera réduite.</p>
+
+<h2>Ce qu'il faut retenir</h2>
+<p>Une étiquette « 4K » dans une liste IPTV est une promesse, pas une preuve. Pour connaître la vraie qualité d'une chaîne, ouvrez le panneau d'informations de votre lecteur, ignorez l'indication du téléviseur, qui ne reflète que la sortie de la box, et lisez ensemble résolution, balayage, fréquence d'images et codec. En quelques minutes, vous saurez si vous regardez vraiment de l'ultra haute définition ou un flux agrandi. Surtout, vous saurez si le problème vient du fournisseur, de la connexion ou de votre propre appareil.</p>
+  </article>
+  <footer>Published 2027-01-01</footer>
+</body>
+</html>
