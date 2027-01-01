@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>H.264, HEVC, AV1 : les codecs qui décident de la qualité de votre IPTV</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>H.264, HEVC, AV1 : les codecs qui décident de la qualité de votre IPTV</h1>
+    <p>On juge souvent un flux IPTV à son étiquette : SD, HD, Full HD ou 4K. Pourtant, deux chaînes affichées dans la même résolution peuvent donner des images très différentes. L'une reste nette pendant un match de football, l'autre se couvre de pavés dès que la caméra bouge. La différence se joue en grande partie sur un élément dont on parle peu : le <strong>codec</strong>, c'est-à-dire la façon dont la vidéo est compressée avant d'arriver sur votre écran.</p>
+
+<h2>Le codec, le traducteur invisible entre le serveur et votre écran</h2>
+<p>Une vidéo brute est beaucoup trop lourde pour circuler sur Internet. Le codec la compresse côté serveur, puis votre appareil la décompresse en temps réel pour l'afficher. Tout l'enjeu consiste à supprimer un maximum de données sans que l'œil ne s'en aperçoive.</p>
+<p>Pour y parvenir, le codec ne transmet pas chaque image en entier. Il envoie régulièrement des images de référence, puis seulement les <em>différences</em> entre les images suivantes. Sur un plateau de journal télévisé où peu de choses bougent, c'est très efficace. Sur une course automobile ou un concert plein de lumières, c'est beaucoup plus exigeant.</p>
+<p>Résultat : la qualité perçue dépend du trio <strong>résolution + débit + codec</strong>. Une 4K mal compressée avec un débit trop faible peut paraître moins agréable qu'une Full HD bien encodée.</p>
+
+<h2>Les trois codecs que vous croiserez en IPTV</h2>
+<h3>H.264 (AVC) : le vétéran universel</h3>
+<p>C'est le standard le plus répandu. Pratiquement tous les téléviseurs, box Android, clés de streaming, smartphones et navigateurs savent le lire, souvent grâce à une puce dédiée. Son principal atout est donc la <strong>compatibilité</strong>. Sa limite : pour obtenir une image propre en haute résolution, il lui faut un débit relativement élevé. On le retrouve surtout sur les chaînes SD et HD.</p>
+<h3>H.265 (HEVC) : le choix de la 4K</h3>
+<p>Successeur du H.264, le HEVC est nettement plus efficace : à qualité comparable, il a besoin de moins de données. C'est pourquoi la plupart des flux 4K et HDR l'utilisent. En contrepartie, il demande plus de puissance pour être décodé. Les appareils récents le gèrent sans difficulté, mais certains modèles anciens ou d'entrée de gamme peinent, voire refusent de l'afficher.</p>
+<h3>AV1 : le nouveau venu prometteur</h3>
+<p>Développé par un consortium d'acteurs du web, l'AV1 est libre de redevances et encore plus performant en compression. Il se généralise sur les grandes plateformes de vidéo à la demande, mais reste encore minoritaire en IPTV. Surtout, le décodage matériel AV1 n'est présent que sur des téléviseurs et lecteurs relativement récents. Sans puce adaptée, la lecture repose sur le processeur et devient vite saccadée.</p>
+
+<h2>Reconnaître un problème de codec plutôt qu'un problème de connexion</h2>
+<p>Quand l'image se dégrade, on accuse spontanément sa box internet. Certains symptômes orientent pourtant vers un souci de décodage :</p>
+<ul>
+<li><strong>Le son fonctionne mais l'écran reste noir</strong> : votre appareil ne reconnaît probablement pas le codec de la chaîne.</li>
+<li><strong>Saccades régulières uniquement sur les chaînes 4K</strong>, alors que la HD est fluide : le processeur est sans doute saturé par le décodage HEVC.</li>
+<li><strong>Appareil qui chauffe ou application qui se ferme</strong> sur certains flux : signe que le décodage est logiciel et non matériel.</li>
+<li><strong>Image figée puis reprise brutale</strong> sur toutes les chaînes à la fois : là, c'est plutôt la connexion ou le serveur qu'il faut soupçonner.</li>
+</ul>
+<p>Pour trancher, la plupart des lecteurs IPTV proposent un panneau d'informations sur le flux (souvent accessible via la touche Info ou un menu « statistiques »). Vous y verrez le codec utilisé, la résolution et parfois le débit en cours.</p>
+
+<h2>Optimiser votre installation selon le codec</h2>
+<p>Quelques réglages simples permettent de tirer le meilleur de chaque format :</p>
+<ol>
+<li><strong>Activez le décodage matériel</strong> dans les paramètres de votre application (option souvent nommée « HW », « Hardware » ou « MediaCodec »). Si une chaîne pose problème, essayez ponctuellement le mode logiciel, puis revenez au matériel.</li>
+<li><strong>Vérifiez la fiche technique de votre appareil</strong> : cherchez la mention HEVC/H.265, et éventuellement AV1, dans la liste des formats pris en charge en décodage matériel.</li>
+<li><strong>Mettez à jour le système et le lecteur</strong> : les mises à jour corrigent régulièrement des problèmes de compatibilité avec certains profils de codec.</li>
+<li><strong>Privilégiez la version HD d'une chaîne</strong> si votre appareil est ancien : un flux H.264 bien encodé sera plus agréable qu'une 4K HEVC qui saccade.</li>
+<li><strong>Utilisez l'application native de votre TV</strong> lorsqu'elle est bien optimisée : les puces des téléviseurs récents sont souvent conçues spécifiquement pour le HEVC et le HDR.</li>
+</ol>
+<p>Si vous cherchez des guides pratiques pour configurer votre lecteur sur téléviseur connecté, le blog du <a href="https://smartoneiptv.libjs.dev/blog">SmartOne IPTV lecteur pour Smart TV</a> regroupe des conseils de paramétrage utiles pour ajuster votre installation.</p>
+
+<h2>Bien choisir son matériel pour les années à venir</h2>
+<p>Si vous prévoyez de renouveler votre box ou votre clé de streaming, pensez au codec avant la résolution. Un appareil capable de décoder le HEVC en matériel est aujourd'hui le minimum raisonnable pour profiter de la 4K. La prise en charge de l'AV1 est un plus appréciable pour l'avenir, même si son usage en IPTV reste encore limité.</p>
+<p>Vérifiez aussi la compatibilité HDR (HDR10, HLG, voire Dolby Vision) si votre téléviseur le permet : ces formats s'appuient généralement sur le HEVC et apportent un gain visible en contraste et en couleurs, parfois plus marquant que le passage de la Full HD à la 4K.</p>
+
+<h2>En résumé</h2>
+<p>La résolution affichée sur une chaîne n'est qu'une partie de l'histoire. Le codec détermine la quantité de données nécessaire, la finesse de l'image dans les scènes rapides et, surtout, la capacité de votre appareil à suivre. Le H.264 reste le plus compatible, le HEVC est la clé de la 4K, et l'AV1 prépare la suite. En connaissant ce que votre matériel sait décoder, vous choisirez les bons flux, les bons réglages et le bon équipement, pour une image enfin à la hauteur de votre écran.</p>
+  </article>
+  <footer>Published 2027-01-01</footer>
+</body>
+</html>
