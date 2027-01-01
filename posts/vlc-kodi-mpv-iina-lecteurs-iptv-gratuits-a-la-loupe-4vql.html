@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VLC, Kodi, MPV, IINA : les lecteurs IPTV gratuits à la loupe</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: #1a1a2e; }
+    h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 0.5rem; color: #1a1a2e; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 1rem 0 1rem 2rem; }
+    a { color: #0066cc; }
+    .back { margin-bottom: 2rem; }
+    .back a { color: #666; font-size: 0.9rem; }
+    footer { margin-top: 3rem; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="back"><a href="/">&larr; Back to blog</a></div>
+  <article>
+    <h1>VLC, Kodi, MPV, IINA : les lecteurs IPTV gratuits à la loupe</h1>
+    <p>Pas besoin de payer un logiciel pour regarder vos chaînes IPTV sur ordinateur. Plusieurs lecteurs gratuits et open source lisent sans difficulté une liste M3U, et certains rivalisent avec les applications payantes. Ils ne se ressemblent pourtant pas du tout : l'un privilégie la simplicité, un autre l'interface « salon », un autre encore la performance pure. Voici un tour d'horizon de quatre références, VLC, Kodi, MPV et IINA, avec ce que chacun fait bien, ce qui lui manque et les réglages qui changent vraiment le confort de lecture.</p>
+
+<h2>Pourquoi choisir un lecteur open source pour l'IPTV ?</h2>
+<p>Un lecteur open source a plusieurs avantages concrets. Son code est public et relu par une communauté, il ne contient en général ni publicité ni abonnement caché, et il est mis à jour régulièrement pour prendre en charge les nouveaux codecs. La plupart fonctionnent aussi bien sous Windows que sous macOS et Linux, ce qui évite de réapprendre un outil en changeant de machine.</p>
+<p>Il faut cependant garder une chose en tête : <strong>un lecteur ne fournit aucune chaîne</strong>. Il se contente de lire le flux envoyé par votre fournisseur, via une URL M3U ou un fichier de playlist. La qualité de l'image, la stabilité et le catalogue dépendent donc avant tout du service utilisé. Le lecteur, lui, influence le confort : rapidité du zapping, guide des programmes, décodage matériel, ergonomie.</p>
+
+<h2>VLC : le couteau suisse qui lit (presque) tout</h2>
+<p>VLC est souvent le premier réflexe, et pour cause. Il est installé sur d'innombrables ordinateurs et lit pratiquement tous les formats vidéo courants sans codec à ajouter.</p>
+<h3>Comment l'utiliser avec une liste IPTV</h3>
+<ol>
+<li>Ouvrez le menu <em>Média</em> puis <em>Ouvrir un flux réseau</em> (sur Mac : <em>Fichier</em> puis <em>Ouvrir le réseau</em>).</li>
+<li>Collez l'URL M3U fournie par votre service et validez.</li>
+<li>Affichez la liste de lecture (Ctrl+L sous Windows) pour parcourir les chaînes.</li>
+</ol>
+<h3>Points forts et limites</h3>
+<ul>
+<li><strong>Points forts :</strong> gratuit, léger, très compatible, idéal pour tester rapidement qu'une liste fonctionne.</li>
+<li><strong>Limites :</strong> pas de vrai guide TV intégré, navigation peu pratique dans une liste de plusieurs milliers de chaînes, pas de gestion des favoris pensée pour la télévision.</li>
+</ul>
+<p>VLC est parfait comme outil de diagnostic ou pour un usage occasionnel. Pour zapper tous les soirs, on s'en lasse vite.</p>
+
+<h2>Kodi : l'expérience « box TV » sur votre ordinateur</h2>
+<p>Kodi est un centre multimédia complet, conçu à l'origine pour être piloté depuis un canapé. Pour l'IPTV, il s'appuie sur une extension officielle, <strong>PVR IPTV Simple Client</strong>, disponible dans le dépôt intégré.</p>
+<h3>Mise en place</h3>
+<ul>
+<li>Dans <em>Extensions</em>, installez PVR IPTV Simple Client depuis la catégorie « Clients PVR ».</li>
+<li>Dans ses paramètres, renseignez l'URL de votre playlist M3U.</li>
+<li>Ajoutez l'URL du guide des programmes au format XMLTV si votre fournisseur en propose une.</li>
+<li>Redémarrez Kodi : les chaînes apparaissent dans la section <em>TV</em>, avec la grille des programmes.</li>
+</ul>
+<p>C'est le lecteur gratuit qui se rapproche le plus d'un décodeur classique : guide électronique des programmes (EPG), groupes de chaînes, logos, favoris, et pilotage possible à la télécommande ou depuis une application mobile. En contrepartie, la configuration demande un peu de patience et l'interface paraît chargée si vous ne cherchez qu'à lancer une chaîne rapidement.</p>
+
+<h2>MPV et IINA : la performance avant tout</h2>
+<h3>MPV, minimaliste et redoutablement efficace</h3>
+<p>MPV n'a presque pas d'interface : une fenêtre, la vidéo, et des raccourcis clavier. Ce dépouillement cache un moteur de lecture très soigné, apprécié pour la qualité de son rendu et sa gestion du <strong>décodage matériel</strong>. Activer l'option <em>hwdec=auto</em> dans son fichier de configuration permet de confier le décodage à la carte graphique, ce qui soulage le processeur sur les flux HEVC ou 4K.</p>
+<p>Pour l'IPTV, il suffit de lui passer l'URL de la playlist ; les touches « &lt; » et « &gt; » permettent de passer d'une chaîne à l'autre. C'est rapide, mais sans guide TV ni liste visuelle, sauf à ajouter des scripts communautaires. MPV s'adresse donc plutôt aux utilisateurs à l'aise avec la configuration en texte.</p>
+<h3>IINA, l'option élégante pour Mac</h3>
+<p>Sur macOS, IINA reprend le moteur de MPV et l'habille d'une interface native, parfaitement intégrée au système : mode sombre, image dans l'image, prise en charge du trackpad et de la Touch Bar sur les modèles concernés. Il ouvre les URL réseau et les playlists M3U, et affiche la liste des éléments dans un panneau latéral. On garde la qualité de lecture de MPV, sans avoir à écrire une ligne de configuration. En revanche, IINA n'est disponible que sur Mac et n'intègre pas de guide des programmes.</p>
+
+<h2>Lequel retenir selon votre usage ?</h2>
+<p>Le bon choix dépend moins du lecteur « le meilleur » que de votre façon de regarder la télévision :</p>
+<ul>
+<li><strong>Vous voulez vérifier qu'une liste fonctionne :</strong> VLC, immédiat et universel.</li>
+<li><strong>Vous regardez la télé en direct tous les jours :</strong> Kodi avec PVR IPTV Simple Client, pour l'EPG et les favoris.</li>
+<li><strong>Votre ordinateur peine sur la 4K :</strong> MPV avec décodage matériel activé.</li>
+<li><strong>Vous êtes sur Mac et aimez les interfaces soignées :</strong> IINA.</li>
+</ul>
+<p>Rien ne vous empêche d'en installer deux : beaucoup d'utilisateurs gardent VLC pour les tests rapides et Kodi pour le visionnage quotidien. Quel que soit le lecteur, la fluidité reste liée à la source. Avec un fournisseur stable, comme des <a href="https://smartoneiptv.tvip.dpdns.org">services reconnus tels que SmartOne IPTV (dpdns)</a>, qui fournissent une playlist M3U propre et un guide XMLTV à jour, vous profitez pleinement de ce que chaque lecteur sait faire.</p>
+<p>Dernier conseil : téléchargez toujours ces logiciels depuis leur site officiel ou le magasin d'applications de votre système. Des copies modifiées circulent sur certains sites de téléchargement, parfois accompagnées de logiciels indésirables.</p>
+
+<h2>En résumé</h2>
+<p>Les lecteurs gratuits couvrent très bien les besoins IPTV sur ordinateur. VLC dépanne en toutes circonstances, Kodi offre la vraie expérience télévision avec guide des programmes, MPV mise sur la performance brute et IINA apporte cette même qualité aux utilisateurs de Mac dans une interface raffinée. Testez-les avec votre propre playlist : en une soirée, vous saurez lequel correspond à votre manière de regarder.</p>
+  </article>
+  <footer>Published 2027-01-01</footer>
+</body>
+</html>
